@@ -23,7 +23,7 @@ class XrdEhs : public ZNameMap
 private:
   void _init();
 
-  Bool_t	       b_stop_server; //!
+  Bool_t               b_stop_server; //!
 
   GMutex               m_re_mutex;    //!
   TPMERegexp           m_req_line_re; //!
@@ -31,9 +31,9 @@ private:
 
 protected:
   ZLink<XrdMonSucker>  mXrdSucker;    // X{GS} L{a}
-  Int_t	               mPort;         // X{GS} 7 Value(-range=>[1,65535,1])
+  Int_t                mPort;         // X{GS} 7 Value(-range=>[1,65535,1])
   Float_t              mSelectTOut;   // X{GS} 7 Value(-range=>[1, 60, 1, 100])
-  Bool_t	       bServerUp;     // X{GS} 7 BoolOut()
+  Bool_t               bServerUp;     // X{GS} 7 BoolOut()
 
   Bool_t               bParanoia;     // X{GS} 7 Bool()
   TString              mWebTableJs;   // X{GS} 7 Textor()

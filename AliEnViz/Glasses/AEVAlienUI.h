@@ -21,10 +21,10 @@ protected:
   ZLink<ZNameMap>  mSites;     // X{GS} L{}
   ZLink<ZNameMap>  mCompEls;   // X{GS} L{}
 
-  ZLink<ZGlass>	   mPROOF;     // X{GS} L{}
+  ZLink<ZGlass>    mPROOF;     // X{GS} L{}
 
-  Bool_t	   bConnected; // X{GS} 7 BoolOut(-join=>1)
-  Bool_t	   bLocked;    // X{GS} 7 BoolOut()
+  Bool_t           bConnected; // X{GS} 7 BoolOut(-join=>1)
+  Bool_t           bLocked;    // X{GS} 7 BoolOut()
 
   AEV_NS::BiDiPipe mBDP;  //!
 

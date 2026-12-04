@@ -324,7 +324,7 @@ void AEVDemoDriver::QueryJobs()
     int ntravel = TMath::Min(mMonaClient->Size(), 20);
     { GLensWriteHolder wrlck(*mMonaTube);
       for(int i=0; i<ntravel; ++i) {
-	mMonaTube->TravelBtoA();
+        mMonaTube->TravelBtoA();
       }
     }
     sleep(ttravel);
@@ -337,7 +337,7 @@ void AEVDemoDriver::QueryJobs()
     int ntravel = TMath::Min(mMonaClient->Size(), 20);
     { GLensWriteHolder wrlck(*mMonaTube);
       for(int i=0; i<ntravel; ++i) {
-	mMonaTube->TravelBtoA();
+        mMonaTube->TravelBtoA();
       }
     }
     sleep(ttravel);
@@ -469,9 +469,9 @@ void AEVDemoDriver::DoJobReplay()
     if(res->HasResult()) {
       Int_t nleft; *res >> nleft;
       if(nleft > 0)
-	set_text("Job replay paused.");
+        set_text("Job replay paused.");
       else
-	set_text("Job replay done.");
+        set_text("Job replay done.");
     } else if(res->HasException()) {
       set_text("Job replay aborted.");
       set_blurp(res->fException);
@@ -482,9 +482,9 @@ void AEVDemoDriver::DoJobReplay()
     if(res->HasResult()) {
       Int_t nleft; *res >> nleft;
       if(nleft > 0)
-	set_text("Job replay paused.");
+        set_text("Job replay paused.");
       else
-	set_text("Job replay done.");
+        set_text("Job replay done.");
     } else if(res->HasException()) {
       set_text("Job replay aborted.");
       set_blurp(res->fException);

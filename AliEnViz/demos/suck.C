@@ -77,10 +77,10 @@ void suck()
   gled_viz->SetRnrMod(find_rnrmod("NamesOff"));
   gled_viz->SetTexture(find_texture("Gled"));
   gled_viz->MakeLissajou(0, TMath::TwoPi(), 16,
-			 0.5, 2, 0,
-			 0.5, 3, 0,
-			 0.5, 2, TMath::Pi()/2,
-			 0.1);
+                         0.5, 2, 0,
+                         0.5, 3, 0,
+                         0.5, 2, TMath::Pi()/2,
+                         0.1);
   gled_viz->SetDtexU(0.1);
   gled_viz->SetRenormLen(true);
 

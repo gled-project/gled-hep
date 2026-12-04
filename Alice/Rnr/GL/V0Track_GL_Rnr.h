@@ -16,7 +16,7 @@ private:
   void _init();
 
 protected:
-  V0Track*	mV0Track;
+  V0Track*      mV0Track;
 
 public:
   V0Track_GL_Rnr(V0Track* idol) :

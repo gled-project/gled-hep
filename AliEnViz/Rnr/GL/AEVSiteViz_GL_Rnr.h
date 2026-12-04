@@ -15,7 +15,7 @@ private:
   void _init();
 
 protected:
-  AEVSiteViz*	mAEVSiteViz;
+  AEVSiteViz*   mAEVSiteViz;
 
 public:
   AEVSiteViz_GL_Rnr(AEVSiteViz* idol) : ZNode_GL_Rnr(idol), mAEVSiteViz(idol) { _init(); }

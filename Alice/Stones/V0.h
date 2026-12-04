@@ -45,11 +45,11 @@ class V0 : public TObject {
   
    
   Double_t  P()  const {return TMath::Sqrt((fPM[0]+fPP[0])*(fPM[0]+fPP[0])+
-					   (fPM[1]+fPP[1])*(fPM[1]+fPP[1])+
-					   (fPM[2]+fPP[2])*(fPM[2]+fPP[2]));}    
+                                           (fPM[1]+fPP[1])*(fPM[1]+fPP[1])+
+                                           (fPM[2]+fPP[2])*(fPM[2]+fPP[2]));}    
 
   Double_t  Pt()  const {return TMath::Sqrt((fPM[0]+fPP[0])*(fPM[0]+fPP[0])+
-					    (fPM[1]+fPP[1])*(fPM[1]+fPP[1]));}    
+                                            (fPM[1]+fPP[1])*(fPM[1]+fPP[1]));}    
 
   Double_t  Theta() const { Double_t pz =  fPM[2]+fPP[2];
     return (pz==0)?TMath::PiOver2():TMath::ACos(pz/P()); }

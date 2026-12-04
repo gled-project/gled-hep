@@ -131,16 +131,16 @@ void AEVManager::select_sv_current()
     {
       if (s->bBallOnStage)
       {
-	mSolarSystem->RemovePlanetoid(*s->mBallViz);
-	s->bBallOnStage = false;
+        mSolarSystem->RemovePlanetoid(*s->mBallViz);
+        s->bBallOnStage = false;
       }
     }
     else
     {
       if ( ! s->bBallOnStage)
       {
-	mSolarSystem->AddPlanetoid(*s->mBallViz);
-	s->bBallOnStage = true;
+        mSolarSystem->AddPlanetoid(*s->mBallViz);
+        s->bBallOnStage = true;
       }
       s->GetBallViz()->SetDesiredR(minR + dFac*TMath::Sqr(high - (*s)->*bar));
     }
@@ -223,11 +223,11 @@ void AEVManager::EmitSiteVizRay()
       Stepper<AEVSite> s(*mSites);
       while (s.step())
       {
-	if (s->bBallOnStage)
-	{
-	  mSolarSystem->RemovePlanetoid(*s->mBallViz);
-	  s->bBallOnStage = false;
-	}
+        if (s->bBallOnStage)
+        {
+          mSolarSystem->RemovePlanetoid(*s->mBallViz);
+          s->bBallOnStage = false;
+        }
       }
       mSVCurrent  = 0;
       mSiteMinVal = mSiteMaxVal = 0;
@@ -239,11 +239,11 @@ void AEVManager::EmitSiteVizRay()
       Stepper<AEVSite> s(*mSites);
       while (s.step())
       {
-	if ( ! s->bBallOnStage)
-	{
-	  mSolarSystem->AddPlanetoid(*s->mBallViz);
-	  s->bBallOnStage = true;
-	}
+        if ( ! s->bBallOnStage)
+        {
+          mSolarSystem->AddPlanetoid(*s->mBallViz);
+          s->bBallOnStage = true;
+        }
       }
       mSVCurrent  = 0;
       mSiteMinVal = mSiteMaxVal = 0;
@@ -254,8 +254,8 @@ void AEVManager::EmitSiteVizRay()
     {
       if (mSites->Size() == 0)
       {
-	mSiteVizMode = SV_All;
-	break;
+        mSiteVizMode = SV_All;
+        break;
       }
 
       mSVCurrent = &mSVJobsRunning;
@@ -267,8 +267,8 @@ void AEVManager::EmitSiteVizRay()
     {
       if (mSites->Size() == 0)
       {
-	mSiteVizMode = SV_All;
-	break;
+        mSiteVizMode = SV_All;
+        break;
       }
 
       mSVCurrent = &mSVJobsError;
@@ -280,8 +280,8 @@ void AEVManager::EmitSiteVizRay()
     {
       if (mSites->Size() == 0)
       {
-	mSiteVizMode = SV_All;
-	break;
+        mSiteVizMode = SV_All;
+        break;
       }
 
       mSVCurrent = &mSVEventsDone;
@@ -293,8 +293,8 @@ void AEVManager::EmitSiteVizRay()
     {
       if (mSites->Size() == 0)
       {
-	mSiteVizMode = SV_All;
-	break;
+        mSiteVizMode = SV_All;
+        break;
       }
 
       mSVCurrent = &mSVEventsFrac;
@@ -373,8 +373,8 @@ void AEVManager::SiteNew(AEVSite* site)
     cb->SetRadius(r_planet);
 
     cb->SetColor(gRandom->Uniform(0.4, 0.8),
-		 gRandom->Uniform(0.4, 1.0),
-		 gRandom->Uniform(0.4, 1.0));
+                 gRandom->Uniform(0.4, 1.0),
+                 gRandom->Uniform(0.4, 1.0));
 
     mQueen->CheckIn(cb);
     site->SetBallViz(cb);

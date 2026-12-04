@@ -20,7 +20,7 @@ ZGeoNode* g_simple_geometry = 0;
 /**************************************************************************/
 
 void alice_simple(const Text_t* geom_file = "alice_minigeo.root",
-		  const Text_t* det_file  = 0)
+                  const Text_t* det_file  = 0)
 {
   // usage: aligled <options> -- <gled-options> alice_simple.C
 
@@ -45,7 +45,7 @@ void alice_simple(const Text_t* geom_file = "alice_minigeo.root",
 /**************************************************************************/
 
 void alice_simple_init(const Text_t* geom_file = "alice_minigeo.root",
-		       const Text_t* det_file  = 0)
+                       const Text_t* det_file  = 0)
 {
   printf("Importing geometry ...\n");
   TGeoManager::Import(file_grep(geom_file));

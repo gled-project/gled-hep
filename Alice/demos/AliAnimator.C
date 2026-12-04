@@ -36,16 +36,16 @@ const Text_t* particle_layout =
 /**************************************************************************/
 
 void setup_camera_path(WSSeed* s, Int_t N,
-		       Double_t x0, Double_t y0, Double_t z0,
-		       Double_t dphi, Double_t dr0,
-		       Double_t t_start_dr, Double_t max_r);
+                       Double_t x0, Double_t y0, Double_t z0,
+                       Double_t dphi, Double_t dr0,
+                       Double_t t_start_dr, Double_t max_r);
 
 void rnr_off(ZGlass* top, const Text_t* path);
 
 /**************************************************************************/
 
 void AliAnimator(const Text_t* dirname = 0,
-		 Bool_t use_aliroot    = false)
+                 Bool_t use_aliroot    = false)
 {
   // gSystem->IgnoreSignal(kSigSegmentationViolation, true);
   ASSERT_MACRO(sun);
@@ -171,9 +171,9 @@ void AliAnimator(const Text_t* dirname = 0,
   CREATE_ADD_GLASS(cam_path, WSSeed, g_scene, "Camera Path", 0);
   Int_t travel_time = fade_time;
   setup_camera_path(cam_path, travel_time,
-		    -2, 0, 0,
-		    -TMath::TwoPi()/travel_time, 0.4,
-		    2, 10);
+                    -2, 0, 0,
+                    -TMath::TwoPi()/travel_time, 0.4,
+                    2, 10);
   cam_path->RotateLF(2, 3, TMath::PiOver2());
   cam_path->MovePF(2, 1);
   cam_path->SetFat(false);
@@ -254,9 +254,9 @@ void prepare_for_capture()
 /**************************************************************************/
 
 void setup_camera_path(WSSeed* s, Int_t N,
-		       Double_t x0, Double_t y0, Double_t z0,
-		       Double_t dphi, Double_t dr0,
-		       Double_t t_start_dr, Double_t max_r)
+                       Double_t x0, Double_t y0, Double_t z0,
+                       Double_t dphi, Double_t dr0,
+                       Double_t t_start_dr, Double_t max_r)
 {
   // !!! So far ignoring t_start_dr and max_r !!!
 

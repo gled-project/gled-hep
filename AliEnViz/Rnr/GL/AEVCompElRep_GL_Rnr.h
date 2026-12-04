@@ -15,7 +15,7 @@ private:
   void _init();
 
 protected:
-  AEVCompElRep*	mAEVCompElRep;
+  AEVCompElRep* mAEVCompElRep;
 
 public:
   AEVCompElRep_GL_Rnr(AEVCompElRep* idol) : ZNode_GL_Rnr(idol), mAEVCompElRep(idol) { _init(); }

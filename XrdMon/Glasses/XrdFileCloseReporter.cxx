@@ -210,19 +210,19 @@ void XrdFileCloseReporter::ReportLoop()
     {
       if (mCondWaitSec <= 0)
       {
-	mReporterCond.Wait();
+        mReporterCond.Wait();
       }
       else
       {
-	if (mReporterCond.TimedWaitUntil(GTime::ApproximateTime() + GTime(mCondWaitSec)) == 1)
-	{
-	  GThread::CancelDisabler _cd;
+        if (mReporterCond.TimedWaitUntil(GTime::ApproximateTime() + GTime(mCondWaitSec)) == 1)
+        {
+          GThread::CancelDisabler _cd;
 
-	  _lck.Unlock();
+          _lck.Unlock();
 
-	  ReportCondWaitTimeout();
-	  continue;
-	}
+          ReportCondWaitTimeout();
+          continue;
+        }
       }
     }
 

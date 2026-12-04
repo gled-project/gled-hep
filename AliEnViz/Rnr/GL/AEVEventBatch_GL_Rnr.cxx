@@ -50,7 +50,7 @@ void AEVEventBatch_GL_Rnr::Draw(RnrDriver* rd)
 
   glPushMatrix();
   std::string test(GForm("%s\n%d / %d", EB.GetName(), EB.mEvState.GetNOK(),
-		    EB.mEvState.GetNAll()));
+                    EB.mEvState.GetNAll()));
   glTranslatef(0, -0.6, 0);
 
   RNRDRIVER_GET_RNRMOD_LENS(nrc, rd, ZRlNodeMarkup);

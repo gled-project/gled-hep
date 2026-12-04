@@ -316,7 +316,7 @@ TString XrdServer::CheckSequenceId(Char_t code, UChar_t pseq)
     if (pseq != seq)
     {
       error_str.Form("Sequence-id mismatch at '%s' expected=%hhu, message=%hhu; code=%c. Ignoring.",
-		     GetName(), seq, pseq, code);
+                     GetName(), seq, pseq, code);
       seq = pseq;
     }
   }

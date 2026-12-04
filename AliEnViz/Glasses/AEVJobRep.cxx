@@ -22,8 +22,8 @@ void AEVJobRep::_init()
 void AEVJobRep::FormatTitle()
 {
   AEVJobRep::SetTitle(GForm("'%-8s' by %-8s: %-10s -- %s",
-			    mJobname.Data(), mUsername.Data(), mStatus.Data(),
-			    mDateStr.Data()));
+                            mJobname.Data(), mUsername.Data(), mStatus.Data(),
+                            mDateStr.Data()));
 }
 
 /**************************************************************************/

@@ -83,7 +83,7 @@ void V0Track_GL_Rnr::Render(RnrDriver* rd)
     // from decay to plus
     glVertex3f( p->fV[0],p->fV[1],p->fV[2]);
     glVertex3f(mV0Track->mVP[0],  mV0Track->mVP[1], mV0Track->mVP[2]);
-    glEnd();	
+    glEnd();    
 
     // render point of DCA
     glPointSize(1.4*rst_lens->mVertexSize);

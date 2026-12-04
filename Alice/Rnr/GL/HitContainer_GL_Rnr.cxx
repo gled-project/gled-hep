@@ -16,7 +16,7 @@ void HitContainer_GL_Rnr::_init()
 
 void HitContainer_GL_Rnr::Draw(RnrDriver* rd)
 {
-  HitContainer&	HC = *mHitContainer;
+  HitContainer& HC = *mHitContainer;
   if(HC.mNPoints > 0) {
 
     if(HC.mSize > 0) glPointSize(HC.mSize);

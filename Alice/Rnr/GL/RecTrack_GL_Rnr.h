@@ -17,8 +17,8 @@ private:
   void _init();
 
 protected:
-  RecTrack*	mRecTrack;
-  RnrModStore	mTrackRMS;
+  RecTrack*     mRecTrack;
+  RnrModStore   mTrackRMS;
 
 public:
   RecTrack_GL_Rnr(RecTrack* idol) :

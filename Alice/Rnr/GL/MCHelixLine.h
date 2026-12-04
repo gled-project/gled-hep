@@ -111,7 +111,7 @@ struct MCHelix : public MCStruct {
 
 
   Bool_t loop_to_vertex(Float_t &px, Float_t &py, Float_t &pz, 
-			Float_t ex, Float_t ey, Float_t ez)
+                        Float_t ex, Float_t ey, Float_t ez)
   {
         
     if ((TMath::Abs(ez) > fRnrMod->mMaxZ) || (ex*ex+ey*ey > fRnrMod->mMaxR*fRnrMod->mMaxR)) {
@@ -133,21 +133,21 @@ struct MCHelix : public MCStruct {
 
      
       if(nsteps > 0){
-	Float_t xf  = v.x + (px*sinf - py*(1 - cosf))/fA;  
-	Float_t yf =  v.y + (py*sinf + px*(1 - cosf))/fA;
-	x_off =  (ex - xf)/fnsteps;
-	y_off =  (ey - yf)/fnsteps;
+        Float_t xf  = v.x + (px*sinf - py*(1 - cosf))/fA;  
+        Float_t yf =  v.y + (py*sinf + px*(1 - cosf))/fA;
+        x_off =  (ex - xf)/fnsteps;
+        y_off =  (ey - yf)/fnsteps;
         Float_t xforw, yforw, zforw;
-	for (Int_t l=0; l<nsteps; l++) {
+        for (Int_t l=0; l<nsteps; l++) {
           xforw  = v.x + (px*sin - py*(1 - cos))/fA + x_off;
-	  yforw =  v.y + (py*sin + px*(1 - cos))/fA + y_off;
+          yforw =  v.y + (py*sin + px*(1 - cos))/fA + y_off;
           zforw =  v.z + fLam*TMath::Abs(fR*fPhiStep);
-	  if ((xforw*xforw+yforw*yforw > fRnrMod->mMaxR*fRnrMod->mMaxR) ||(TMath::Abs(zforw) > fRnrMod->mMaxZ) ) {
-	    return false;
-	  }
-	  step(px,py,pz); 
-	}
-	 
+          if ((xforw*xforw+yforw*yforw > fRnrMod->mMaxR*fRnrMod->mMaxR) ||(TMath::Abs(zforw) > fRnrMod->mMaxZ) ) {
+            return false;
+          }
+          step(px,py,pz); 
+        }
+         
       }
       // set time to the end point
       v.t += TMath::Sqrt((v.x-ex)*(v.x-ex)+(v.y-ey)*(v.y-ey) +(v.z-ez)*(v.z-ez))/fVelocity;
@@ -180,15 +180,15 @@ struct MCHelix : public MCStruct {
       track_points->push_back(v);
       Float_t xforw,yforw,zforw;
       while(fN < NMax){
-	xforw = v.x + (px*sin - py*(1 - cos))/fA + x_off;
-	yforw = v.y + (py*sin + px*(1 - cos))/fA + y_off;
-	zforw =  v.z + fLam*TMath::Abs(fR*fPhiStep);
-	
-	if ((crosR && (xforw*xforw+yforw*yforw > fRnrMod->mMaxR*fRnrMod->mMaxR)) ||(TMath::Abs(zforw) > fRnrMod->mMaxZ)) {
-	  return false;
-	}
+        xforw = v.x + (px*sin - py*(1 - cos))/fA + x_off;
+        yforw = v.y + (py*sin + px*(1 - cos))/fA + y_off;
+        zforw =  v.z + fLam*TMath::Abs(fR*fPhiStep);
+        
+        if ((crosR && (xforw*xforw+yforw*yforw > fRnrMod->mMaxR*fRnrMod->mMaxR)) ||(TMath::Abs(zforw) > fRnrMod->mMaxZ)) {
+          return false;
+        }
 
-	step(px,py,pz);
+        step(px,py,pz);
       }
       return true;
     }
@@ -243,7 +243,7 @@ struct MCLine : public MCStruct
       Double_t D_sqrt=TMath::Sqrt(D);
       tR = ( -b - D_sqrt )/(2*a);
       if( tR < 0) {
-	tR = ( -b + D_sqrt )/(2*a);
+        tR = ( -b + D_sqrt )/(2*a);
       }
 
       // compare the two times

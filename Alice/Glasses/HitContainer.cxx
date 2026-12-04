@@ -60,7 +60,7 @@ void HitContainer::SetPoint(Int_t i, Int_t label, Float_t* pos)
 }
 
 void HitContainer::SetPoint(Int_t i, Int_t label,
-			    Float_t x, Float_t y, Float_t z)
+                            Float_t x, Float_t y, Float_t z)
 {
   mPointLabels[i] = label;
   Float_t* p = mPoints + 3*i;

@@ -15,7 +15,7 @@ private:
   void _init();
 
 protected:
-  RecTrackRS*	mRecTrackRS;
+  RecTrackRS*   mRecTrackRS;
 
 public:
   RecTrackRS_GL_Rnr(RecTrackRS* idol) :

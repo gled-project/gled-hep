@@ -91,7 +91,7 @@ protected:
                                             const GTime& time);
 
   void disconnect_server(XrdServer* server, XrdDomain *domain,
-			 const GTime& time);
+                         const GTime& time);
 
   static void* tl_Suck(XrdMonSucker* s);
   static void  cu_Suck(XrdMonSucker* s);

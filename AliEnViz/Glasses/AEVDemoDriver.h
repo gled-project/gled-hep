@@ -29,37 +29,37 @@ private:
 protected:
   Double_t rnd(Double_t k=1, Double_t n=0);
 
-  ZLink<AEVMlClient>    mMonaClient;	// X{GS} L{}
-  ZLink<AEVDistAnRep>   mDistAnRep;	// X{GS} L{}
+  ZLink<AEVMlClient>    mMonaClient;    // X{GS} L{}
+  ZLink<AEVDistAnRep>   mDistAnRep;     // X{GS} L{}
 
-  ZLink<Amphitheatre>   mTheatre;	// X{GS} L{}
-  ZLink<AEVMapViz>	mMapViz;	// X{GS} L{}
-  ZLink<ZNode>          mGledViz;	// X{GS} L{}
-  ZLink<ZNode>          mMonaViz;	// X{GS} L{}
+  ZLink<Amphitheatre>   mTheatre;       // X{GS} L{}
+  ZLink<AEVMapViz>      mMapViz;        // X{GS} L{}
+  ZLink<ZNode>          mGledViz;       // X{GS} L{}
+  ZLink<ZNode>          mMonaViz;       // X{GS} L{}
 
-  ZLink<Eventor>        mAnimator;	// X{GS} L{}
-  ZLink<TimeMaker>      mAnimTimer;	// X{GS} L{}
+  ZLink<Eventor>        mAnimator;      // X{GS} L{}
+  ZLink<TimeMaker>      mAnimTimer;     // X{GS} L{}
 
-  ZLink<WSTube>         mMonaTube;	// X{GS} L{}
+  ZLink<WSTube>         mMonaTube;      // X{GS} L{}
 
-  Float_t       mConnectTime;	// X{GS} 7 Value(-range=>[0,10,1,100], -join=>1)
-  Float_t       mRotTime;	// X{GS} 7 Value(-range=>[0,10,1,100])
-  Float_t       mTravelTime;	// X{GS} 7 Value(-range=>[0,10,1,100], -join=>1)
+  Float_t       mConnectTime;   // X{GS} 7 Value(-range=>[0,10,1,100], -join=>1)
+  Float_t       mRotTime;       // X{GS} 7 Value(-range=>[0,10,1,100])
+  Float_t       mTravelTime;    // X{GS} 7 Value(-range=>[0,10,1,100], -join=>1)
   Float_t       mWaitTime;      // X{GS} 7 Value(-range=>[0,10,1,100])
 
-  Int_t		mFPS;   	// X{GS} 7 Value(-range=>[1,100,1], -join=>1)
-  Int_t		mRPS;   	// X{GS} 7 Value(-range=>[1,100,1])
+  Int_t         mFPS;           // X{GS} 7 Value(-range=>[1,100,1], -join=>1)
+  Int_t         mRPS;           // X{GS} 7 Value(-range=>[1,100,1])
 
-  ZLink<AList>          mTexCont;	 // X{GS} L{}
-  ZLink<WGlDirectory>   mJobDirectory;	 // X{GS} L{}
+  ZLink<AList>          mTexCont;        // X{GS} L{}
+  ZLink<WGlDirectory>   mJobDirectory;   // X{GS} L{}
   ZLink<WGlFrameStyle>  mMenuFrameStyle; // X{GS} L{}
   ZLink<Text>           mInfoBar;        // X{GS} L{}
   ZLink<Text>           mBlurpBar;       // X{GS} L{}
 
-  TRandom	mRnd;		//!
+  TRandom       mRnd;           //!
 
   Bool_t        bWorking;       //!
-  Bool_t        bCycling;	//!
+  Bool_t        bCycling;       //!
   bool trylock();
   void unlock();
   void enable_menu();
@@ -88,8 +88,8 @@ public:
 
   void InitAnimationStuff(Eventor* e=0, TimeMaker* tm=0);
 
-  void ResetDemo();	     // X{ED} 7 MButt(-join=>1)
-  void RunDemo();  	     // X{ED} 7 MButt()
+  void ResetDemo();          // X{ED} 7 MButt(-join=>1)
+  void RunDemo();            // X{ED} 7 MButt()
 
   void ConnectMonaLisa();    // X{Ed} 7 MButt(-join=>1)
   void DisconnectMonaLisa(); // X{Ed} 7 MButt()

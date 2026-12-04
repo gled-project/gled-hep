@@ -26,7 +26,7 @@ Hit::Hit(UChar_t Detector, Int_t Particle, Int_t Eva, Float_t X, Float_t Y, Floa
 void Hit::Print(Option_t* option) const
 {
   printf("XYZ(%f,%f,%f) eva(%d) label(%d) det(%d) \n",
-	 x,y,z,fEvaLabel, fLabel, fDetID);
+         x,y,z,fEvaLabel, fLabel, fDetID);
 }
 
 /**************************************************************************/

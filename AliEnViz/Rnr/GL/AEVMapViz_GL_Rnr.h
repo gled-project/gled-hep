@@ -15,7 +15,7 @@ private:
   void _init();
 
 protected:
-  AEVMapViz*	mAEVMapViz;
+  AEVMapViz*    mAEVMapViz;
 
 public:
   AEVMapViz_GL_Rnr(AEVMapViz* idol) : ZNode_GL_Rnr(idol), mAEVMapViz(idol)

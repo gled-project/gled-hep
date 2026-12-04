@@ -17,8 +17,8 @@ private:
   void _init();
 
 protected:
-  KinkTrack*	mKinkTrack;
-  RnrModStore	mTrackRMS;
+  KinkTrack*    mKinkTrack;
+  RnrModStore   mTrackRMS;
 
 public:
   KinkTrack_GL_Rnr(KinkTrack* idol) :

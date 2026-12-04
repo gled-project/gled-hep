@@ -24,29 +24,29 @@ private:
   void _init();
 
 protected:
-  Int_t		mNWorkers;	// X{GS}  7 ValOut(-width=>4)
-  Double_t	mDataSizeMB;	// X{GS}  7 ValOut(-width=>8, -join=>1)
-  Double_t	mDataDoneMB;	// X{GS}  7 ValOut(-width=>8)
+  Int_t         mNWorkers;      // X{GS}  7 ValOut(-width=>4)
+  Double_t      mDataSizeMB;    // X{GS}  7 ValOut(-width=>8, -join=>1)
+  Double_t      mDataDoneMB;    // X{GS}  7 ValOut(-width=>8)
 
-  SEvTaskState	mEvState;	// X{GSR} 7 StoneOutput(Fmt=>"%c: %d [ %d | %d | %d ]", Args=>[State, NAll, NOK, NFail, NProc])
+  SEvTaskState  mEvState;       // X{GSR} 7 StoneOutput(Fmt=>"%c: %d [ %d | %d | %d ]", Args=>[State, NAll, NOK, NFail, NProc])
 
-  Float_t	mTPerEvAvg;	// X{GS}  7 Value(-range=>[0,1e6,1,1000], join=>1);
-  Float_t	mTPerEvSgm;	// X{GS}  7 Value(-range=>[0,1e3,1,1000]);
+  Float_t       mTPerEvAvg;     // X{GS}  7 Value(-range=>[0,1e6,1,1000], join=>1);
+  Float_t       mTPerEvSgm;     // X{GS}  7 Value(-range=>[0,1e3,1,1000]);
 
-  Float_t	mFracFail;	// X{GS}  7 Value(-range=>[0,1,1,1000]);
+  Float_t       mFracFail;      // X{GS}  7 Value(-range=>[0,1,1,1000]);
 
-  Int_t		mSimEvs;	// X{GS}  7 Value(-range=>[0,1e3,1,1], -join=>1);
-  Int_t		mProcAvg;	// X{GS}  7 Value(-range=>[0,1e3,1,1]);
+  Int_t         mSimEvs;        // X{GS}  7 Value(-range=>[0,1e3,1,1], -join=>1);
+  Int_t         mProcAvg;       // X{GS}  7 Value(-range=>[0,1e3,1,1]);
 
-  RnrMode_e	mRnrMode;	// X{GS}  7 PhonyEnum()
+  RnrMode_e     mRnrMode;       // X{GS}  7 PhonyEnum()
 
-  Float_t	mHDepth;	// X{GS}  7 Value(-range=>[0,10,1,100]);
-  ZColor	mColAll;	// X{GSP} 7 ColorButt(-join=>1)
-  ZColor	mColOK;		// X{GSP} 7 ColorButt()
-  ZColor	mColFail;	// X{GSP} 7 ColorButt(-join=>1)
-  ZColor	mColProc;	// X{GSP} 7 ColorButt()
+  Float_t       mHDepth;        // X{GS}  7 Value(-range=>[0,10,1,100]);
+  ZColor        mColAll;        // X{GSP} 7 ColorButt(-join=>1)
+  ZColor        mColOK;         // X{GSP} 7 ColorButt()
+  ZColor        mColFail;       // X{GSP} 7 ColorButt(-join=>1)
+  ZColor        mColProc;       // X{GSP} 7 ColorButt()
 
-  TRandom	mRnd;
+  TRandom       mRnd;
 
 public:
   AEVEventBatch(const Text_t* n="AEVEventBatch", const Text_t* t=0) :

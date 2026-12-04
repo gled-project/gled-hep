@@ -37,11 +37,11 @@ namespace {
 
   // Due to cosmic interferences this is scaled as (xs,ys) = (7,3.5).
   sub_map sub_map_list[] = {
-    { "Europe",	 0.30,  0.95, 1.10, 0.70, 0,   0,   0,   0   },
-    { "India",	 1.60,  0.35, 0.60, 0.50, 0.8, 0.8, 0,   0.5 },
-    { "NE-USA",	-1.62,  0.82, 0.20, 0.20, 0.5, 1,   0.2, 0.2 },
-    { "SE-USA",	-1.83,  0.60, 0.20, 0.20, 0.5, 1,   0.2, 0.2 },
-    { "NW-USA",	-2.39,  0.73, 0.20, 0.20, 0.5, 1,   0.2, 0.2 },
+    { "Europe",  0.30,  0.95, 1.10, 0.70, 0,   0,   0,   0   },
+    { "India",   1.60,  0.35, 0.60, 0.50, 0.8, 0.8, 0,   0.5 },
+    { "NE-USA", -1.62,  0.82, 0.20, 0.20, 0.5, 1,   0.2, 0.2 },
+    { "SE-USA", -1.83,  0.60, 0.20, 0.20, 0.5, 1,   0.2, 0.2 },
+    { "NW-USA", -2.39,  0.73, 0.20, 0.20, 0.5, 1,   0.2, 0.2 },
     { 0 }
   };
 
@@ -129,8 +129,8 @@ void AEVMapViz::PopulateWSites(Bool_t warn)
   while(s.step()) {
     for(std::list<AEVSite*>::iterator i=sites.begin(); i!=sites.end(); ++i) {
       if(s->ImportSite(*i, warn)) {
-	std::list<AEVSite*>::iterator j = i--;
-	sites.erase(j);
+        std::list<AEVSite*>::iterator j = i--;
+        sites.erase(j);
       }
     }
   }

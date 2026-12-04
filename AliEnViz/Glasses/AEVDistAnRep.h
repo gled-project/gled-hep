@@ -31,7 +31,7 @@ class AEVDistAnRep : public ZNode
 
 private:
   void _init();
-  Bool_t	   _first_feedback;
+  Bool_t           _first_feedback;
 
 protected:
   typedef std::list<AEVMlClient::MonaEntry>           lMonaEntry_t;
@@ -43,13 +43,13 @@ protected:
   ZLink<AList>             mEvBatches;  //  X{GS} L{}
   ZLink<AList>             mProcVizes;  //  X{GS} L{}
 
-  TString	   mJobId;      // X{GS} 7 Textor(-width=>24, -join=>1)
-  TString	   mJobName;    // X{GS} 7 Textor(-width=>8)
+  TString          mJobId;      // X{GS} 7 Textor(-width=>24, -join=>1)
+  TString          mJobName;    // X{GS} 7 Textor(-width=>8)
   GTime            mQueryTime;  // X{GS}
 
-  Float_t       mConnectTime;	// X{GS} 7 Value(-range=>[0,10,1,100], -join=>1)
-  Float_t       mRotTime;	// X{GS} 7 Value(-range=>[0,10,1,100])
-  Float_t       mTravelTime;	// X{GS} 7 Value(-range=>[0,10,1,100], -join=>1)
+  Float_t       mConnectTime;   // X{GS} 7 Value(-range=>[0,10,1,100], -join=>1)
+  Float_t       mRotTime;       // X{GS} 7 Value(-range=>[0,10,1,100])
+  Float_t       mTravelTime;    // X{GS} 7 Value(-range=>[0,10,1,100], -join=>1)
   Float_t       mWaitTime;      // X{GS} 7 Value(-range=>[0,10,1,100])
 
   lMonaEntry_t     mHistory;        //
@@ -65,8 +65,8 @@ protected:
   GTime            mReplayTime;     // X{GS}
   GCondition       mReplayCond;     // X{GS}
 
-  SEvTaskState     mBatchState;	// X{GSR} 7 StoneOutput(Fmt=>"%c: %d [ %d | %d | %d ]", Args=>[State, NAll, NOK, NFail, NProc])
-  SEvTaskState     mEventState;	// X{GSR} 7 StoneOutput(Fmt=>"%c: %d [ %d | %d | %d ]", Args=>[State, NAll, NOK, NFail, NProc])
+  SEvTaskState     mBatchState; // X{GSR} 7 StoneOutput(Fmt=>"%c: %d [ %d | %d | %d ]", Args=>[State, NAll, NOK, NFail, NProc])
+  SEvTaskState     mEventState; // X{GSR} 7 StoneOutput(Fmt=>"%c: %d [ %d | %d | %d ]", Args=>[State, NAll, NOK, NFail, NProc])
 
   Int_t  create_evbatches(std::map<std::string, int>& cmap);
   void   fix_evbatches();
@@ -91,7 +91,7 @@ public:
   Int_t ReplayJobFromHistory();     // X{ED} 7 MButt(-join=>1)
   Int_t FakeReplayJobFromHistory(); // X{ED}
   void  StopReplay();               // X{E}  7 MButt()
-  void  FinalizeJob();		    // X{E}  7 MButt()
+  void  FinalizeJob();              // X{E}  7 MButt()
 
   void  FollowJob();            // X{ED} 7 MButt()
 

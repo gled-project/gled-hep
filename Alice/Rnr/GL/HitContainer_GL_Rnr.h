@@ -15,7 +15,7 @@ private:
   void _init();
 
 protected:
-  HitContainer*	mHitContainer;
+  HitContainer* mHitContainer;
 
 public:
   HitContainer_GL_Rnr(HitContainer* idol) :

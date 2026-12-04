@@ -160,17 +160,17 @@ void AEVMlSucker::Suck()
       Int_t len = 0;
       while (1)
       {
-	Int_t ret = mSock->RecvRaw(&buf[len], 1);
-	if (ret < 0) {
-	  printf("%sError sucking %d.\n", _eh.Data(), ret);
-	  mSock->Close();
-	  return;
-	}
-	if (buf[len] == 10) {
-	  buf[len] = 0;
-	  break;
-	}
-	++len;
+        Int_t ret = mSock->RecvRaw(&buf[len], 1);
+        if (ret < 0) {
+          printf("%sError sucking %d.\n", _eh.Data(), ret);
+          mSock->Close();
+          return;
+        }
+        if (buf[len] == 10) {
+          buf[len] = 0;
+          break;
+        }
+        ++len;
       }
     }
 
@@ -188,58 +188,58 @@ void AEVMlSucker::Suck()
 
       if (l1 == "site")
       {
-	TString name = next_word(l);
+        TString name = next_word(l);
 
-	AEVSiteList *sites  = find_lens<AEVSiteList>("Sites");
+        AEVSiteList *sites  = find_lens<AEVSiteList>("Sites");
 
-	bool new_site = false;
-	AEVSite *site = sites->FindSite(name);
-	if (site == 0)
-	{
-	  printf("New site '%s'.\n", name.Data());
-	  new_site = true;
-	  site = new AEVSite(name);
-	}
+        bool new_site = false;
+        AEVSite *site = sites->FindSite(name);
+        if (site == 0)
+        {
+          printf("New site '%s'.\n", name.Data());
+          new_site = true;
+          site = new AEVSite(name);
+        }
 
-	mGlobVarRE.AssignGlobalState(mGlobWordRE);
-	TString var;
-	Float_t val;
-	Bool_t   reposition = false;
-	while (next_var(l, var, val))
-	{
-	  if (var.BeginsWith("geo_"))
-	  {
-	    call_foo(site, var, val);
-	    reposition = true;
-	  }
-	  else if (var.BeginsWith("jobs_") || var.BeginsWith("max_") || var.Contains("events"))
-	  {
-	    call_foo(site, var, TMath::Nint(val));
-	  }
-	  else
-	  {
-	    // printf("site - unhandled variable '%s'.\n", var.Data());
-	  }
-	}
+        mGlobVarRE.AssignGlobalState(mGlobWordRE);
+        TString var;
+        Float_t val;
+        Bool_t   reposition = false;
+        while (next_var(l, var, val))
+        {
+          if (var.BeginsWith("geo_"))
+          {
+            call_foo(site, var, val);
+            reposition = true;
+          }
+          else if (var.BeginsWith("jobs_") || var.BeginsWith("max_") || var.Contains("events"))
+          {
+            call_foo(site, var, TMath::Nint(val));
+          }
+          else
+          {
+            // printf("site - unhandled variable '%s'.\n", var.Data());
+          }
+        }
 
-	if (new_site)
-	{
-	  // !!! For cluster op, should IncarnateWAttach();
-	  GLensWriteHolder wrlck(sites);
+        if (new_site)
+        {
+          // !!! For cluster op, should IncarnateWAttach();
+          GLensWriteHolder wrlck(sites);
 
-	  mQueen->CheckIn(site);
-	  sites->Add(site);
-	}
+          mQueen->CheckIn(site);
+          sites->Add(site);
+        }
 
-	assert_manager(_eh);
+        assert_manager(_eh);
 
-	GLensWriteHolder wrlck(*mManager);
+        GLensWriteHolder wrlck(*mManager);
 
-	if (new_site)
-	  mManager->SiteNew(site);
-	if (reposition)
-	  mManager->SitePositionChanged(site);
-	mManager->SiteChanged(site);
+        if (new_site)
+          mManager->SiteNew(site);
+        if (reposition)
+          mManager->SitePositionChanged(site);
+        mManager->SiteChanged(site);
       }
     }
     catch(Exc_t& exc)
@@ -261,8 +261,8 @@ void AEVMlSucker::StartSucker()
 
 
   mSuckerThread = new GThread("AEVMlSucker-Sucker",
-			      (GThread_foo) tl_Suck, this,
-			      false);
+                              (GThread_foo) tl_Suck, this,
+                              false);
   mSuckerThread->SetNice(20);
   mSuckerThread->Spawn();
 }

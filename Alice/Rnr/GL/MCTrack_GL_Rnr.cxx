@@ -170,21 +170,21 @@ void MCTrack_GL_Rnr::make_track(RnrDriver* rd)
       std::list<MCTrack*> dts; 
       mMCTrack->CopyListByGlass<MCTrack>(dts);
       for(std::list<MCTrack*>::iterator i=dts.begin(); i!=dts.end(); ++i) {
-	GLensReadHolder _rlck(*i);
-	TEveMCTrack* d = (*i)->mParticle;
-	if (in_bounds) {
-	  helix.init(TMath::Sqrt(px*px+py*py), pz);
-	  in_bounds = helix.loop_to_vertex(px,py,pz, d->Vx(),d->Vy(),d->Vz());
-	  if(RS.mFixDaughterTime){
-	    d->SetProductionVertex(d->Vx(),d->Vy(),d->Vz(),helix.v.t);
-	  }
-	  // after reaching daughter birth point reduce momentum
-	  px -= d->Px(); py -= d->Py(); pz -= d->Pz();
-	} else {
-	  if(RS.mFixDaughterTime) {
-	    d->SetProductionVertex(d->Vx(),d->Vy(),d->Vz(), RS.mMaxAT + 1);
-	  }
-	}
+        GLensReadHolder _rlck(*i);
+        TEveMCTrack* d = (*i)->mParticle;
+        if (in_bounds) {
+          helix.init(TMath::Sqrt(px*px+py*py), pz);
+          in_bounds = helix.loop_to_vertex(px,py,pz, d->Vx(),d->Vy(),d->Vz());
+          if(RS.mFixDaughterTime){
+            d->SetProductionVertex(d->Vx(),d->Vy(),d->Vz(),helix.v.t);
+          }
+          // after reaching daughter birth point reduce momentum
+          px -= d->Px(); py -= d->Py(); pz -= d->Pz();
+        } else {
+          if(RS.mFixDaughterTime) {
+            d->SetProductionVertex(d->Vx(),d->Vy(),d->Vz(), RS.mMaxAT + 1);
+          }
+        }
       }
     }
 
@@ -199,8 +199,8 @@ void MCTrack_GL_Rnr::make_track(RnrDriver* rd)
     if((RS.mFitDaughters == false && RS.mFitDecay == false) ||
        p->fDecayed == false) 
       {
-	helix.init(TMath::Sqrt(px*px + py*py), pz);
-	helix.loop_to_bounds(px, py, pz);
+        helix.init(TMath::Sqrt(px*px + py*py), pz);
+        helix.loop_to_bounds(px, py, pz);
       }
   } else {  // *************** LINE ************************
     MCLine line(&RS, &mc_v0 , TMath::C()*p->P()/p->Energy(), &track_points); // m->cm
@@ -212,28 +212,28 @@ void MCTrack_GL_Rnr::make_track(RnrDriver* rd)
 
       Bool_t inside = true;
       for(std::list<MCTrack*>::iterator i=dts.begin(); i!=dts.end(); ++i) {
-	GLensReadHolder _rlck(*i);
-	TEveMCTrack* d = (*i)->mParticle;
+        GLensReadHolder _rlck(*i);
+        TEveMCTrack* d = (*i)->mParticle;
         if(inside) {
-	  inside = line.in_bounds(d->Vx(),d->Vy(), d->Vz());
-	  line.goto_vertex(d->Vx(), d->Vy(), d->Vz());
-	  if(RS.mFixDaughterTime){
-	    d->SetProductionVertex(d->Vx(), d->Vy(), d->Vz(), line.v.t);
-	  }
-	  px -= d->Px(); py -= d->Py(); pz -= d->Pz();
-	} else {
-	  if(RS.mFixDaughterTime){
-	    d->SetProductionVertex(d->Vx(), d->Vy(), d->Vz(), RS.mMaxAT + 1);
-	  }
-	}
+          inside = line.in_bounds(d->Vx(),d->Vy(), d->Vz());
+          line.goto_vertex(d->Vx(), d->Vy(), d->Vz());
+          if(RS.mFixDaughterTime){
+            d->SetProductionVertex(d->Vx(), d->Vy(), d->Vz(), line.v.t);
+          }
+          px -= d->Px(); py -= d->Py(); pz -= d->Pz();
+        } else {
+          if(RS.mFixDaughterTime){
+            d->SetProductionVertex(d->Vx(), d->Vy(), d->Vz(), RS.mMaxAT + 1);
+          }
+        }
       }
     }
 
     // draw line to the final point if daugter has not reached the boundaries
     if(RS.mFitDecay && p->fDecayed) {
       if(line.in_bounds(p->fVDecay.fX, p->fVDecay.fY, p->fVDecay.fZ)) {
-	line.goto_vertex(p->fVDecay.fX, p->fVDecay.fY, p->fVDecay.fZ);
-	return;
+        line.goto_vertex(p->fVDecay.fX, p->fVDecay.fY, p->fVDecay.fZ);
+        return;
       }
     }
 

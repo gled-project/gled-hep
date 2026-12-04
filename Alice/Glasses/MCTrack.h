@@ -22,7 +22,7 @@ class MCTrack : public TrackBase
  private:
   void _init();
  protected:
-  TEveMCTrack*		   mParticle; 	   // X{GST}  
+  TEveMCTrack*             mParticle;      // X{GST}  
   TString                  mVDecay;        // X{GS}  7 TextOut()
   Int_t                    mNDaughters;    // X{GS}  7 ValOut()
 
@@ -37,14 +37,14 @@ class MCTrack : public TrackBase
   void ImportDaughters(VSDSelector* sel = 0);     // X{E}  C{1} 7 MButt(-join=>1)
   void ImportDaughtersRec(VSDSelector* sel = 0);  // X{E}  C{1} 7 MButt()
   void ImportHits(VSDSelector* sel=0,
-		  Bool_t from_primary=false);     // X{Ed} C{1} 7 MCWButt(-join=>1)
+                  Bool_t from_primary=false);     // X{Ed} C{1} 7 MCWButt(-join=>1)
   void ImportClusters(VSDSelector* sel=0,
-		      Bool_t from_primary=false); // X{Ed} C{1} 7 MCWButt()
+                      Bool_t from_primary=false); // X{Ed} C{1} 7 MCWButt()
 
   void SetDecayFromDaughter();                    // X{E} 7 MButt(-join=>1)
   void ClearDecay();                              // X{E} 7 MButt()
 
-  void Dump();				          // X{E} 7 MButt()
+  void Dump();                                    // X{E} 7 MButt()
  
 #include "MCTrack.h7"
   ClassDef(MCTrack, 1);

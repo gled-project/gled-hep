@@ -17,7 +17,7 @@ using namespace gled;
 void SXrdIoInfo::Dump(Int_t level)
 {
   printf("SXrdIoInfo::Dump() N_reqs = %zu, N_vec_read_subreqs = %zu, N_errors = %d\n",
-	 mReqs.size(), mOffsetVec.size(), mNErrors);
+         mReqs.size(), mOffsetVec.size(), mNErrors);
 
   if (level <= 0) return;
 
@@ -29,32 +29,32 @@ void SXrdIoInfo::Dump(Int_t level)
     {
       case SXrdReq::R_Write:
       {
-	printf("t=%-5d l=%-9d o=%lld\n", i->Time(), -i->Length(), i->Offset());
-	break;
+        printf("t=%-5d l=%-9d o=%lld\n", i->Time(), -i->Length(), i->Offset());
+        break;
       }
       case SXrdReq::R_Read:
       {
-	printf("t=%-5d l=%-9d o=%lld\n", i->Time(),  i->Length(), i->Offset());
-	break;
+        printf("t=%-5d l=%-9d o=%lld\n", i->Time(),  i->Length(), i->Offset());
+        break;
       }
       case SXrdReq::R_VecRead:
       {
-	Int_t sr_idx = i->SubReqIndex();
+        Int_t sr_idx = i->SubReqIndex();
 
-	printf("t=%-5d l=%-9d n_req_cnt=%-5hu n_reqs_lost=%-5hu idx=%d\n",
-	       i->Time(), i->Length(), i->SubReqCount(), i->SubReqsLost(),
-	       sr_idx);
+        printf("t=%-5d l=%-9d n_req_cnt=%-5hu n_reqs_lost=%-5hu idx=%d\n",
+               i->Time(), i->Length(), i->SubReqCount(), i->SubReqsLost(),
+               sr_idx);
 
-	if (level > 1 && sr_idx >= 0)
-	{
-	  Int_t max = sr_idx + i->SubReqsStored();
-	  Int_t j   = 0;
-	  for (Int_t si = i->SubReqIndex(); si < max; ++si, ++j)
-	  {
-	    printf("             i=%-5d l=%-9d o=%lld\n", j, mLengthVec[si], mOffsetVec[si]);
-	  }
-	}
-	break;
+        if (level > 1 && sr_idx >= 0)
+        {
+          Int_t max = sr_idx + i->SubReqsStored();
+          Int_t j   = 0;
+          for (Int_t si = i->SubReqIndex(); si < max; ++si, ++j)
+          {
+            printf("             i=%-5d l=%-9d o=%lld\n", j, mLengthVec[si], mOffsetVec[si]);
+          }
+        }
+        break;
       }
     }
   }

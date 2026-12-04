@@ -15,7 +15,7 @@ private:
   void _init();
 
 protected:
-  AEVSphereSSpace*	mAEVSphereSSpace;
+  AEVSphereSSpace*      mAEVSphereSSpace;
 
 public:
   AEVSphereSSpace_GL_Rnr(AEVSphereSSpace* idol) : SMorph_GL_Rnr(idol), mAEVSphereSSpace(idol) { _init(); }

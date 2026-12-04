@@ -15,7 +15,7 @@ private:
   void _init();
 
 protected:
-  PRSBase*	mPRSBase;
+  PRSBase*      mPRSBase;
 
 public:
   PRSBase_GL_Rnr(PRSBase* idol) :

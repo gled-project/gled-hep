@@ -68,8 +68,8 @@ class VSDSelector : public ZNode
   TString    mParticleSelection;    // X{GS} 7 Textor(-whenchanged=>1)
  public:
   void SelectParticles(ZNode* holder=0, const Text_t* selection=0,
-		       Bool_t import_daughters=false
-		       );           // X{Ed} C{1} 7 MCWButt()
+                       Bool_t import_daughters=false
+                       );           // X{Ed} C{1} 7 MCWButt()
 
   TEveMCTrack* Particle(Int_t i);
   // --------------------------------------------------------------
@@ -79,7 +79,7 @@ class VSDSelector : public ZNode
   TString mHitSelection;       // X{GS} 7 Textor(-whenchanged=>1)
  public:
   void SelectHits(ZNode* holder=0, const Text_t* selection=0
-		  );           // X{Ed} C{1} 7 MCWButt()
+                  );           // X{Ed} C{1} 7 MCWButt()
 
   // --------------------------------------------------------------
   // Clusters
@@ -88,7 +88,7 @@ class VSDSelector : public ZNode
   TString mClusterSelection;  // X{GS} 7 Textor(-whenchanged=>1)
  public:                            
   void SelectClusters(ZNode* holder=0, const Text_t* selection=0
-		      );      // X{Ed} C{1} 7 MCWButt()
+                      );      // X{Ed} C{1} 7 MCWButt()
 
   // --------------------------------------------------------------
   // ESD
@@ -97,7 +97,7 @@ class VSDSelector : public ZNode
   TString mRecSelection;      // X{GS} 7 Textor(-whenchanged=>1)
  public:
   void SelectRecTracks(ZNode* holder=0, const Text_t* selection=0
-		       );     // X{Ed} C{1} 7 MCWButt()
+                       );     // X{Ed} C{1} 7 MCWButt()
   
   // --------------------------------------------------------------
   // V0 points
@@ -105,15 +105,15 @@ class VSDSelector : public ZNode
   TString mV0Selection;        // X{GS} 7 Textor(-whenchanged=>1)
  public:
   void SelectV0( ZNode* holder=0, const Text_t* selection=0,
-		 Bool_t import_kine=false);            // X{Ed} C{1} 7 MCWButt()
+                 Bool_t import_kine=false);            // X{Ed} C{1} 7 MCWButt()
   // --------------------------------------------------------------
   // Kinks
  protected:
   TString mKinkSelection;        // X{GS} 7 Textor(-whenchanged=>1)
  public:
   void SelectKinks(ZNode* holder=0, const Text_t* selection=0,
-		   Bool_t import_kine=false,
-		   Bool_t import_daughters=false);     // X{Ed} C{1} 7 MCWButt()
+                   Bool_t import_kine=false,
+                   Bool_t import_daughters=false);     // X{Ed} C{1} 7 MCWButt()
 
   // --------------------------------------------------------------
   // GenInfo
@@ -123,7 +123,7 @@ class VSDSelector : public ZNode
   TString              mGISelection;  // X{GS} 7 Textor(-whenchanged=>1)
  public:
   void SelectGenInfo(ZNode* holder=0, const Text_t* selection=0
-		     );         // X{Ed} C{1} 7 MCWButt()
+                     );         // X{Ed} C{1} 7 MCWButt()
 
 #include "VSDSelector.h7"
   ClassDef(VSDSelector, 1);

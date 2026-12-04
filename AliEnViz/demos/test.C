@@ -123,10 +123,10 @@ void test()
   gled_viz->SetRnrMod(find_rnrmod("NamesOff"));
   gled_viz->SetTexture(find_texture("Gled"));
   gled_viz->MakeLissajou(0, TMath::TwoPi(), 16,
-			 0.7, 2, 0,
-			 0.7, 3, 0,
-			 0.7, 2, TMath::Pi()/2,
-			 0.1);
+                         0.7, 2, 0,
+                         0.7, 3, 0,
+                         0.7, 2, TMath::Pi()/2,
+                         0.1);
   gled_viz->SetDtexU(0.05);
   gled_viz->SetRenormLen(true);
 
@@ -286,21 +286,21 @@ void test()
 
       but2->SetRnrElements(false);
       {
-	SGridStepper sstep(0);
-	sstep.Subtract(top_step);
-	sstep.SetDs(step_dx, step_dy, 1);
-	sstep.SetNs(4, 4, 1);
+        SGridStepper sstep(0);
+        sstep.Subtract(top_step);
+        sstep.SetDs(step_dx, step_dy, 1);
+        sstep.SetNs(4, 4, 1);
 
-	CREATE_ADD_GLASS(but11, WGlButton, but2, "Finalize", 0);
-	sstep.SetNodeAdvance(but11);
-	but11->SetCbackAlpha(dd);
-	but11->SetCbackMethodName("FinalizeJob");
+        CREATE_ADD_GLASS(but11, WGlButton, but2, "Finalize", 0);
+        sstep.SetNodeAdvance(but11);
+        but11->SetCbackAlpha(dd);
+        but11->SetCbackMethodName("FinalizeJob");
 
-	CREATE_ADD_GLASS(back, WGlButton, but2, "Exit Replay ", 0);
-	sstep.SetNodeAdvance(back);
-	back->SetCbackAlpha(dd);
-	back->SetCbackBeta(but2);
-	back->SetCbackMethodName("ExitReplayMenu");
+        CREATE_ADD_GLASS(back, WGlButton, but2, "Exit Replay ", 0);
+        sstep.SetNodeAdvance(back);
+        back->SetCbackAlpha(dd);
+        back->SetCbackBeta(but2);
+        back->SetCbackMethodName("ExitReplayMenu");
       }
       step.Step();
       /*
@@ -444,15 +444,15 @@ void test()
     laytop->Swallow("AliEnViz", new ZGlass("Sites", "ZGlass(Name):AEVSite(*)"));
 
     laytop->Swallow("AliEnViz", new ZGlass("FlatSpace",
-					   "Board(ULen[5],VLen[5],TexX0,TexY0,TexX1,TexY1):"
-					   "AEVFlatSSpace(Theta0,DTheta,Phi0,DPhi)"));
+                                           "Board(ULen[5],VLen[5],TexX0,TexY0,TexX1,TexY1):"
+                                           "AEVFlatSSpace(Theta0,DTheta,Phi0,DPhi)"));
 
     laytop->Swallow("AliEnViz", new ZGlass("ProcessingMonitor",
-					   "AEVEventBatch(EvState,NWorkers,DataSizeMB)"));
+                                           "AEVEventBatch(EvState,NWorkers,DataSizeMB)"));
 
     laytop->Swallow("WeaverSymbols", new ZGlass("ZNode:WS_Point",
-						"ZNode(Pos[18],Rot[18]):"
-						"WSPoint(W[4],S[4],T[4],Twist[4],Stretch[4])" ));
+                                                "ZNode(Pos[18],Rot[18]):"
+                                                "WSPoint(W[4],S[4],T[4],Twist[4],Stretch[4])" ));
   }
 
   /**************************************************************************/

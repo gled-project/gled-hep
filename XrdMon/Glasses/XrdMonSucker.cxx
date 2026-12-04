@@ -171,15 +171,15 @@ void XrdMonSucker::disconnect_user_and_close_open_files(XrdUser* user, XrdServer
     {
       {
         GLensReadHolder _lck(server);
-	try
-	{
-	  server->RemoveFile(file);
-	}
-	catch (Exc_t& exc)
-	{
-	  if (*mLog)
-	    mLog->Put(ZLog::L_Error, _eh, exc);
-	}
+        try
+        {
+          server->RemoveFile(file);
+        }
+        catch (Exc_t& exc)
+        {
+          if (*mLog)
+            mLog->Put(ZLog::L_Error, _eh, exc);
+        }
       }
       on_file_close(file, user, server);
     }
@@ -193,7 +193,7 @@ void XrdMonSucker::disconnect_user_and_close_open_files(XrdUser* user, XrdServer
     catch (Exc_t& exc)
     {
       if (*mLog)
-	mLog->Put(ZLog::L_Error, _eh, exc);
+        mLog->Put(ZLog::L_Error, _eh, exc);
     }
   }
 }
@@ -201,7 +201,7 @@ void XrdMonSucker::disconnect_user_and_close_open_files(XrdUser* user, XrdServer
 //------------------------------------------------------------------------------
 
 void XrdMonSucker::disconnect_server(XrdServer* server, XrdDomain *domain,
-				     const GTime& time)
+                                     const GTime& time)
 {
   {
     GMutexHolder _lck(m_xrd_servers_mutex);
@@ -282,7 +282,7 @@ void XrdMonSucker::Suck()
       if ( ! resolver.resolve_fqhn(*p, fqhn))
       {
         log.Put(ZLog::L_Error, "Unable to figure out name or address of a new server.");
-	continue;
+        continue;
       }
       if ( ! resolver.split_fqhn_to_host_domain_no_lookup(fqhn, host_name, domain_name))
       {
@@ -291,7 +291,7 @@ void XrdMonSucker::Suck()
       }
 
       log.Form(ZLog::L_Message, "New server: %s.%s:%hu stod=%d",
-	       host_name.Data(), domain_name.Data(), port, stod);
+               host_name.Data(), domain_name.Data(), port, stod);
 
       server = new XrdServer(GForm("%s.%s : %d : %hu", host_name.Data(), domain_name.Data(), stod, port),
                              "", host_name, domain_name, GTime(stod));
@@ -342,17 +342,17 @@ void XrdMonSucker::Suck()
     {
       log.Put(ZLog::L_Warning, error_str);
       {
-	GLensReadHolder _lck(server);
-	server->IncSeqIdFailCount();
+        GLensReadHolder _lck(server);
+        server->IncSeqIdFailCount();
       }
       {
-	GLensReadHolder _lck(domain);
-	domain->IncSeqIdFailCount();
+        GLensReadHolder _lck(domain);
+        domain->IncSeqIdFailCount();
       }
       {
-	GLensReadHolder _lck(this);
-	++mSeqIdFailCount;
-	Stamp(FID());
+        GLensReadHolder _lck(this);
+        ++mSeqIdFailCount;
+        Stamp(FID());
       }
     }
 
@@ -381,14 +381,14 @@ void XrdMonSucker::Suck()
       char *prim = xmm->info;
       char *sec  = strstr(prim, "\n");
       if (sec) {
-	*(sec++) = 0;
+        *(sec++) = 0;
       }
 
       if (code == 'u')
       {
-	msg += TString::Format("\n\tUser map -- id=%u, uname=%s\n\t\tsec=%s", dict_id, prim, sec ? sec : "<null>");
+        msg += TString::Format("\n\tUser map -- id=%u, uname=%s\n\t\tsec=%s", dict_id, prim, sec ? sec : "<null>");
 
-	TString uname(prim);
+        TString uname(prim);
 
         if (username_re.Match(uname) != 5)
         {
@@ -518,25 +518,25 @@ void XrdMonSucker::Suck()
           continue;
         }
 
-	// XXX Eventually ... grep / create GridUser.
+        // XXX Eventually ... grep / create GridUser.
       }
       else if (code == 'd')
       {
         TString uname(prim);
         TString path (sec);
-	msg += TString::Format("\n\tPath map -- id=%d, uname=%s path=%s",
+        msg += TString::Format("\n\tPath map -- id=%d, uname=%s path=%s",
                                dict_id, uname.Data(), path.Data());
-	XrdUser *user = server->FindUser(uname);
-	if (user)
-	{
-	  if (server->ExistsFileDictId(dict_id))
-	  {
-	    msg += "\n\tFile dict_id already taken ... this file will not be tracked.";
+        XrdUser *user = server->FindUser(uname);
+        if (user)
+        {
+          if (server->ExistsFileDictId(dict_id))
+          {
+            msg += "\n\tFile dict_id already taken ... this file will not be tracked.";
             log.Put(ZLog::L_Warning, msg);
-	    continue;
-	  }
+            continue;
+          }
 
-	  // create XrdFile
+          // create XrdFile
           try
           {
             XrdFile *file = new XrdFile(path);
@@ -549,7 +549,7 @@ void XrdMonSucker::Suck()
             {
               GLensWriteHolder _lck(file);
               file->SetUser(user);
-	      file->RegisterFileMapping(recv_time, bStoreIoInfo);
+              file->RegisterFileMapping(recv_time, bStoreIoInfo);
               file->SetLastMsgTime(recv_time);
             }
             {
@@ -565,26 +565,26 @@ void XrdMonSucker::Suck()
             log.Put(ZLog::L_Error, msg);
             continue;
           }
-	}
-	else
-	{
+        }
+        else
+        {
           if ( ! uname.BeginsWith(mNagiosUser))
           {
             msg += "\n\tUser not found ... skipping.";
             log.Put(ZLog::L_Warning, msg);
           }
-	  continue;
-	}
+          continue;
+        }
       }
       else if (code == 'i')
       {
         TString uname(prim);
         TString info (sec);
-	msg += TString::Format("\n\tInfo map -- id=%u, uname=%s info=%s",
+        msg += TString::Format("\n\tInfo map -- id=%u, uname=%s info=%s",
                                dict_id, uname.Data(), info.Data());
 
-	XrdUser *user = server->FindUser(uname);
-	if (user)
+        XrdUser *user = server->FindUser(uname);
+        if (user)
         {
           GLensWriteHolder _lck(user);
           user->AppendAppInfo(info);
@@ -602,18 +602,18 @@ void XrdMonSucker::Suck()
         srvinfo_re.Match(sec);
         TString site = srvinfo_re[5];
 
-	GLensWriteHolder _lck(server);
-	server->UpdateSrvIdTime(recv_time, site);
+        GLensWriteHolder _lck(server);
+        server->UpdateSrvIdTime(recv_time, site);
 
-	msg += TString::Format("\n\tServerId -- uname=%s other=%s", prim, sec);
+        msg += TString::Format("\n\tServerId -- uname=%s other=%s", prim, sec);
       }
       else
       {
-	// Message types that are not processed:
-	//   p - purge (FRM only)
-	//   x - file transfer (FRM only)
+        // Message types that are not processed:
+        //   p - purge (FRM only)
+        //   x - file transfer (FRM only)
 
-	msg += TString::Format("\n\tOther %c -- id=%u, uname=%s other=%s", code, dict_id, prim, sec);
+        msg += TString::Format("\n\tOther %c -- id=%u, uname=%s other=%s", code, dict_id, prim, sec);
       }
 
       log.Put(msg);
@@ -623,90 +623,90 @@ void XrdMonSucker::Suck()
     {
       struct local_cache
       {
-	XrdServer        *fSrv;
-	XrdXrootdMonBuff *fXmb;
+        XrdServer        *fSrv;
+        XrdXrootdMonBuff *fXmb;
 
-	XrdFile          *fFile;
-	UInt_t            fDictId;
+        XrdFile          *fFile;
+        UInt_t            fDictId;
 
-	Int_t             fTi, fTiWEnd; // time-idx, time-idx-window-end
-	const Int_t       fN;
-	GTime             fTime;
-	Double_t          fTimeStep;
+        Int_t             fTi, fTiWEnd; // time-idx, time-idx-window-end
+        const Int_t       fN;
+        GTime             fTime;
+        Double_t          fTimeStep;
 
-	local_cache(XrdServer* s, XrdXrootdMonBuff* b, Int_t plen) :
-	  fSrv(s), fXmb(b),
-	  fFile(0), fDictId(0),
-	  fTi(-1), fTiWEnd(-1),
-	  fN((plen - sizeof(XrdXrootdMonHeader)) / sizeof(XrdXrootdMonTrace))
-	{}
+        local_cache(XrdServer* s, XrdXrootdMonBuff* b, Int_t plen) :
+          fSrv(s), fXmb(b),
+          fFile(0), fDictId(0),
+          fTi(-1), fTiWEnd(-1),
+          fN((plen - sizeof(XrdXrootdMonHeader)) / sizeof(XrdXrootdMonTrace))
+        {}
 
-	XrdXrootdMonTrace& trace()        { return fXmb->info[fTi]; }
-	XrdXrootdMonTrace& trace(int idx) { return fXmb->info[idx]; }
+        XrdXrootdMonTrace& trace()        { return fXmb->info[fTi]; }
+        XrdXrootdMonTrace& trace(int idx) { return fXmb->info[idx]; }
 
-	UChar_t trace_type()        { return trace().arg0.id[0]; }
-	UChar_t trace_type(int idx) { return trace(idx).arg0.id[0]; }
+        UChar_t trace_type()        { return trace().arg0.id[0]; }
+        UChar_t trace_type(int idx) { return trace(idx).arg0.id[0]; }
 
         Int_t full_delta_time()
         {
           return net2host(trace(fN-1).arg1.Window) - net2host(trace(0).arg2.Window);
         }
 
-	Bool_t next()
-	{
-	  if (++fTi < fN)
-	  {
-	    if (trace_type() == XROOTD_MON_WINDOW)
-	    {
-	      fTiWEnd = fTi + 1;
-	      while (fTiWEnd < fN && trace(fTiWEnd).arg0.id[0] != XROOTD_MON_WINDOW)
-		++fTiWEnd;
-	      if (fTiWEnd >= fN)
-		return false;
+        Bool_t next()
+        {
+          if (++fTi < fN)
+          {
+            if (trace_type() == XROOTD_MON_WINDOW)
+            {
+              fTiWEnd = fTi + 1;
+              while (fTiWEnd < fN && trace(fTiWEnd).arg0.id[0] != XROOTD_MON_WINDOW)
+                ++fTiWEnd;
+              if (fTiWEnd >= fN)
+                return false;
 
-	      Int_t n_div = fTiWEnd - fTi - 2;
-	      fTime = GTime(net2host(trace().arg2.Window));
-	      fTimeStep = (n_div >= 1) ?
-		(GTime(net2host(trace(fTiWEnd).arg1.Window)) - fTime).ToDouble() / n_div :
-		0;
+              Int_t n_div = fTiWEnd - fTi - 2;
+              fTime = GTime(net2host(trace().arg2.Window));
+              fTimeStep = (n_div >= 1) ?
+                (GTime(net2host(trace(fTiWEnd).arg1.Window)) - fTime).ToDouble() / n_div :
+                0;
 
-	      ++fTi;
-	    }
-	    else
-	    {
-	      fTime += fTimeStep;
-	    }
-	    return true;
-	  }
-	  return false;
-	}
+              ++fTi;
+            }
+            else
+            {
+              fTime += fTimeStep;
+            }
+            return true;
+          }
+          return false;
+        }
 
-	XrdFile* update(UInt_t newid)
-	{
-	  if (newid != fDictId)
-	  {
-	    fFile   = fSrv->FindFile(newid);
-	    fDictId = newid;
-	  }
-	  return fFile;
-	}
+        XrdFile* update(UInt_t newid)
+        {
+          if (newid != fDictId)
+          {
+            fFile   = fSrv->FindFile(newid);
+            fDictId = newid;
+          }
+          return fFile;
+        }
 
-	const char* trace_type_name()
-	{
-	  const char *c;
-	  switch (trace_type())
-	  {
-	    case XROOTD_MON_APPID:  c = "apm"; break;
-	    case XROOTD_MON_CLOSE:  c = "cls"; break;
-	    case XROOTD_MON_DISC:   c = "dis"; break;
-	    case XROOTD_MON_OPEN:   c = "opn"; break;
-	    case XROOTD_MON_WINDOW: c = "win"; break;
-	    case XROOTD_MON_READV:  c = "rdv"; break;
-	    case XROOTD_MON_READU:  c = "rdu"; break;
-	    default:                c = "rw "; break;
-	  }
-	  return c;
-	}
+        const char* trace_type_name()
+        {
+          const char *c;
+          switch (trace_type())
+          {
+            case XROOTD_MON_APPID:  c = "apm"; break;
+            case XROOTD_MON_CLOSE:  c = "cls"; break;
+            case XROOTD_MON_DISC:   c = "dis"; break;
+            case XROOTD_MON_OPEN:   c = "opn"; break;
+            case XROOTD_MON_WINDOW: c = "win"; break;
+            case XROOTD_MON_READV:  c = "rdv"; break;
+            case XROOTD_MON_READU:  c = "rdu"; break;
+            default:                c = "rw "; break;
+          }
+          return c;
+        }
 
       };
 
@@ -719,15 +719,15 @@ void XrdMonSucker::Suck()
 
       while (lc.next())
       {
-	XrdXrootdMonTrace &xmt = lc.trace();
-	UChar_t            tt  = lc.trace_type();
+        XrdXrootdMonTrace &xmt = lc.trace();
+        UChar_t            tt  = lc.trace_type();
 
         XrdFile *file = 0;
         XrdUser *user = 0;
 
         if (tt <= 0x7F)
         {
-	  UInt_t dict_id = net2host(xmt.arg2.dictid);
+          UInt_t dict_id = net2host(xmt.arg2.dictid);
           file = lc.update(dict_id);
           if (file)
           {
@@ -735,12 +735,12 @@ void XrdMonSucker::Suck()
             Int_t    rwlen = net2host(xmt.arg1.buflen);
 
             GLensReadHolder _lck(file);
-	    file->RegisterReadOrWrite(rwoff, rwlen, lc.fTime);
+            file->RegisterReadOrWrite(rwoff, rwlen, lc.fTime);
           }
         }
         else if (tt == XROOTD_MON_READV || tt == XROOTD_MON_READU)
         {
-	  UInt_t dict_id = net2host(xmt.arg2.dictid);
+          UInt_t dict_id = net2host(xmt.arg2.dictid);
           file = lc.update(dict_id);
           if (file)
           {
@@ -749,20 +749,20 @@ void XrdMonSucker::Suck()
             UChar_t  vseq = xmt.arg0.id[1];
 
             GLensReadHolder _lck(file);
-	    if (tt == XROOTD_MON_READV)
-	    {
-	      file->RegisterReadV(nels, rlen, lc.fTime, vseq);
-	    }
-	    else
-	    {
-	      file->RegisterReadU(nels, rlen, lc.fTime, vseq);
-	    }
+            if (tt == XROOTD_MON_READV)
+            {
+              file->RegisterReadV(nels, rlen, lc.fTime, vseq);
+            }
+            else
+            {
+              file->RegisterReadU(nels, rlen, lc.fTime, vseq);
+            }
           }
         }
-	else if (tt == XROOTD_MON_OPEN || tt == XROOTD_MON_CLOSE)
-	{
-	  UInt_t dict_id = net2host(xmt.arg2.dictid);
-	  file = lc.update(dict_id);
+        else if (tt == XROOTD_MON_OPEN || tt == XROOTD_MON_CLOSE)
+        {
+          UInt_t dict_id = net2host(xmt.arg2.dictid);
+          file = lc.update(dict_id);
           if (file)
           {
             if (tt == XROOTD_MON_OPEN)
@@ -772,51 +772,51 @@ void XrdMonSucker::Suck()
               fsz.val = xmt.arg0.val;
               fsz.id[0] = 0;
 
-	      GLensReadHolder _lck(file);
+              GLensReadHolder _lck(file);
               file->SetSizeMB(net2host(fsz.val) / One_MB);
-	      // This should, in principle, be always true ... but some
-	      // pre-3.1 xrootds can get this screwed up pretty badly.
-	      if (lc.fTime < file->RefOpenTime())
-	      {
-		file->SetOpenTime(lc.fTime);
-	      }
+              // This should, in principle, be always true ... but some
+              // pre-3.1 xrootds can get this screwed up pretty badly.
+              if (lc.fTime < file->RefOpenTime())
+              {
+                file->SetOpenTime(lc.fTime);
+              }
             }
             else
             {
-	      {
-		GLensReadHolder _lck(file);
-		ULong64_t x;
-		x = net2host(xmt.arg0.rTot[1]);
-		x <<= xmt.arg0.id[1];
-		file->SetRTotalMB(x / One_MB);
-		x = net2host(xmt.arg1.wTot);
-		x <<= xmt.arg0.id[2];
-		file->SetWTotalMB(x / One_MB);
+              {
+                GLensReadHolder _lck(file);
+                ULong64_t x;
+                x = net2host(xmt.arg0.rTot[1]);
+                x <<= xmt.arg0.id[1];
+                file->SetRTotalMB(x / One_MB);
+                x = net2host(xmt.arg1.wTot);
+                x <<= xmt.arg0.id[2];
+                file->SetWTotalMB(x / One_MB);
 
-		file->RegisterFileClose(lc.fTime);
-	      }
+                file->RegisterFileClose(lc.fTime);
+              }
               msg += GForm("\n\tClose file='%s'", file ? file->GetName() : "<nil>");
-	      {
-		GLensReadHolder _lck(server);
-		try
-		{
-		  server->RemoveFile(file);
-		}
-		catch (Exc_t& exc)
-		{
-		  if (*mLog)
-		    mLog->Put(ZLog::L_Error, _eh, exc);
-		}
-	      }
+              {
+                GLensReadHolder _lck(server);
+                try
+                {
+                  server->RemoveFile(file);
+                }
+                catch (Exc_t& exc)
+                {
+                  if (*mLog)
+                    mLog->Put(ZLog::L_Error, _eh, exc);
+                }
+              }
               user = file->GetUser();
               on_file_close(file, user, server);
             }
           }
-	}
-	else if (tt == XROOTD_MON_DISC)
-	{
+        }
+        else if (tt == XROOTD_MON_DISC)
+        {
           UInt_t dict_id = net2host(xmt.arg2.dictid);
-	  user = server->FindUser(dict_id);
+          user = server->FindUser(dict_id);
 
           bool disconn_p = true;
           TString extra;
@@ -830,11 +830,11 @@ void XrdMonSucker::Suck()
 
           msg += GForm("\n\tDisconnect%s user='%s'", extra.Data(), user ? user->GetName() : "<nil>");
 
-	  if (disconn_p && user)
-	  {
+          if (disconn_p && user)
+          {
             disconnect_user_and_close_open_files(user, server, lc.fTime);
-	  }
-	}
+          }
+        }
 
         if (user == 0 && file != 0) user = file->GetUser();
         if (user)  user_map[user] = lc.fTime;
@@ -870,17 +870,17 @@ void XrdMonSucker::Suck()
 
       if (fb->recType != XrdXrootdMonFileHdr::isTime)
       {
-	log.Form(ZLog::L_Error, "%s fstream message does not begin with a XrdXrootdMonFileTOD record.",
-		 server->GetName());
-	continue;
+        log.Form(ZLog::L_Error, "%s fstream message does not begin with a XrdXrootdMonFileTOD record.",
+                 server->GetName());
+        continue;
       }
 
       Int_t n_to_read = net2host(fb->nRecs[1]);
       Double_t t0, t1;
       {
-	XrdXrootdMonFileTOD *th = (XrdXrootdMonFileTOD*) fb;
-	t0 = net2host(th->tBeg);
-	t1 = net2host(th->tEnd);
+        XrdXrootdMonFileTOD *th = (XrdXrootdMonFileTOD*) fb;
+        t0 = net2host(th->tBeg);
+        t1 = net2host(th->tEnd);
       }
       Double_t dt = n_to_read > 1 ? (t1 - t0) / (n_to_read - 1) : 0;
 
@@ -891,158 +891,158 @@ void XrdMonSucker::Suck()
 
       for (Int_t i = 0; i < n_to_read; ++i)
       {
-	Int_t rec_size = net2host(fb->recSize);
-	if (rec_size <= 0 || rec_size > bytes_left)
-	{
-	  log.Form(ZLog::L_Error, "%s fstream record %d has length %d (obviously wrong).",
-		   server->GetName(), i, rec_size);
-	  break;
-	}
+        Int_t rec_size = net2host(fb->recSize);
+        if (rec_size <= 0 || rec_size > bytes_left)
+        {
+          log.Form(ZLog::L_Error, "%s fstream record %d has length %d (obviously wrong).",
+                   server->GetName(), i, rec_size);
+          break;
+        }
 
-	fb = (XrdXrootdMonFileHdr*) ((char*) fb + rec_size);
-	bytes_left -= rec_size;
+        fb = (XrdXrootdMonFileHdr*) ((char*) fb + rec_size);
+        bytes_left -= rec_size;
 
-	// static const char* type_names[] = { "cls", "opn", "tim", "xfr", "dsc" };
-	Int_t  typ = fb->recType;
-	UInt_t fid = net2host(fb->fileID);  // strictly, should use userID union entry for uid for record type "disconnect"
-	GTime  time(t0 + i * dt);
+        // static const char* type_names[] = { "cls", "opn", "tim", "xfr", "dsc" };
+        Int_t  typ = fb->recType;
+        UInt_t fid = net2host(fb->fileID);  // strictly, should use userID union entry for uid for record type "disconnect"
+        GTime  time(t0 + i * dt);
 
-	XrdFile *file = 0;
-	XrdUser *user = 0;
+        XrdFile *file = 0;
+        XrdUser *user = 0;
 
-	if (typ == XrdXrootdMonFileHdr::isOpen)
-	{
-	  XrdXrootdMonFileOPN &opn = * (XrdXrootdMonFileOPN*) fb;
-	  // flag 'hasRW' not checked.
+        if (typ == XrdXrootdMonFileHdr::isOpen)
+        {
+          XrdXrootdMonFileOPN &opn = * (XrdXrootdMonFileOPN*) fb;
+          // flag 'hasRW' not checked.
 
-	  if (fb->recFlag & XrdXrootdMonFileHdr::hasLFN)
-	  {
-	    UInt_t uid  = net2host(opn.ufn.user);
-	    user = server->FindUser(uid);
-	    if (user)
-	    {
-	      TString path(opn.ufn.lfn);
+          if (fb->recFlag & XrdXrootdMonFileHdr::hasLFN)
+          {
+            UInt_t uid  = net2host(opn.ufn.user);
+            user = server->FindUser(uid);
+            if (user)
+            {
+              TString path(opn.ufn.lfn);
 
-	      // create XrdFile
-	      try
-	      {
-		file = new XrdFile(path);
-		mQueen->CheckIn(file);
-		{
-		  GLensWriteHolder _lck(user);
-		  user->AddFile(file);
-		}
-		{
-		  GLensWriteHolder _lck(file);
-		  file->SetUser(user);
-		  file->RegisterFileMapping(time, false);
-		  file->SetSizeMB(net2host(opn.fsz) / One_MB);
-		}
-		{
-		  GLensWriteHolder _lck(server);
-		  server->AddFile(file, fid);
-		}
+              // create XrdFile
+              try
+              {
+                file = new XrdFile(path);
+                mQueen->CheckIn(file);
+                {
+                  GLensWriteHolder _lck(user);
+                  user->AddFile(file);
+                }
+                {
+                  GLensWriteHolder _lck(file);
+                  file->SetUser(user);
+                  file->RegisterFileMapping(time, false);
+                  file->SetSizeMB(net2host(opn.fsz) / One_MB);
+                }
+                {
+                  GLensWriteHolder _lck(server);
+                  server->AddFile(file, fid);
+                }
 
-		on_file_open(file);
-	      }
-	      catch (Exc_t& exc)
-	      {
-		log.Form(ZLog::L_Error, "Exception in XrdFile instantiation for fstream: %s", exc.Data());
-	      }
-	    }
-	    else
-	    {
-	      log.Form(ZLog::L_Error, "fstream-open unknown user ... ignoring. This will be supported in the future.");
-	    }
-	  }
-	  else
-	  {
-	    // Currently not supported ... need XrdServer->UnknownUser list, or sth.
-	    // Or ... a generic, non-removable "unknown user".
-	    // Hmmh, how hard will I have to fight for this guy not to be wiped
-	    // by automatic cleaners?
-	    log.Form(ZLog::L_Error, "fstream UID, LFN extension not provided ... this is required for now.");
-	  }
-	}
-	else if (typ == XrdXrootdMonFileHdr::isXfr)
-	{
-	  XrdXrootdMonFileXFR &xfr = * (XrdXrootdMonFileXFR*) fb;
-	  file = server->FindFile(fid);
-	  if (file != 0)
-	  {
-	    {
-	      GLensReadHolder _lck(file);
-	      file->RegisterFStreamXfr(xfr.Xfr, time);
-	    }
-	    user = file->GetUser();
-	  }
-	  else
-	  {
-	    // Unknown file id
-	    log.Form(ZLog::L_Warning, "%s.%s fstream-xfr unknown file-id %u ... ignoring.",  server->GetHost(), server->GetDomain(), fid);
-	  }
-	}
-	else if (typ == XrdXrootdMonFileHdr::isClose)
-	{
-	  XrdXrootdMonFileCLS &cls = * (XrdXrootdMonFileCLS*) fb;
+                on_file_open(file);
+              }
+              catch (Exc_t& exc)
+              {
+                log.Form(ZLog::L_Error, "Exception in XrdFile instantiation for fstream: %s", exc.Data());
+              }
+            }
+            else
+            {
+              log.Form(ZLog::L_Error, "fstream-open unknown user ... ignoring. This will be supported in the future.");
+            }
+          }
+          else
+          {
+            // Currently not supported ... need XrdServer->UnknownUser list, or sth.
+            // Or ... a generic, non-removable "unknown user".
+            // Hmmh, how hard will I have to fight for this guy not to be wiped
+            // by automatic cleaners?
+            log.Form(ZLog::L_Error, "fstream UID, LFN extension not provided ... this is required for now.");
+          }
+        }
+        else if (typ == XrdXrootdMonFileHdr::isXfr)
+        {
+          XrdXrootdMonFileXFR &xfr = * (XrdXrootdMonFileXFR*) fb;
+          file = server->FindFile(fid);
+          if (file != 0)
+          {
+            {
+              GLensReadHolder _lck(file);
+              file->RegisterFStreamXfr(xfr.Xfr, time);
+            }
+            user = file->GetUser();
+          }
+          else
+          {
+            // Unknown file id
+            log.Form(ZLog::L_Warning, "%s.%s fstream-xfr unknown file-id %u ... ignoring.",  server->GetHost(), server->GetDomain(), fid);
+          }
+        }
+        else if (typ == XrdXrootdMonFileHdr::isClose)
+        {
+          XrdXrootdMonFileCLS &cls = * (XrdXrootdMonFileCLS*) fb;
 
-	  file = server->FindFile(fid);
-	  if (file != 0)
-	  {
-	    {
-	      GLensReadHolder _lck(file);
-	      file->RegisterFStreamClose(cls, time);
-	    }
-	    {
-	      GLensReadHolder _lck(server);
-	      try
-	      {
-		server->RemoveFile(file);
-	      }
-	      catch (Exc_t& exc)
-	      {
-		if (*mLog)
-		  mLog->Put(ZLog::L_Error, _eh, exc);
-	      }
-	    }
-	    user = file->GetUser();
-	    on_file_close(file, user, server);
-	  }
-	  else
-	  {
-	    log.Form(ZLog::L_Warning, "fstream-close unknown file-id ... ignoring.");
-	  }
-	}
-	else if (typ == XrdXrootdMonFileHdr::isDisc)
-	{
-	  user = server->FindUser(fid);
-	  if (user)
-	  {
-	    disconnect_user_and_close_open_files(user, server, time);
-	  }
-	  else
-	  {
-	    log.Form(ZLog::L_Warning, "fstream-disconnect unknown user-id ... ignoring.");
-	  }
-	}
-	else
-	{
-	  log.Form(ZLog::L_Error, "Unknown / unexpected message type %d in fstream message.", typ);
-	}
+          file = server->FindFile(fid);
+          if (file != 0)
+          {
+            {
+              GLensReadHolder _lck(file);
+              file->RegisterFStreamClose(cls, time);
+            }
+            {
+              GLensReadHolder _lck(server);
+              try
+              {
+                server->RemoveFile(file);
+              }
+              catch (Exc_t& exc)
+              {
+                if (*mLog)
+                  mLog->Put(ZLog::L_Error, _eh, exc);
+              }
+            }
+            user = file->GetUser();
+            on_file_close(file, user, server);
+          }
+          else
+          {
+            log.Form(ZLog::L_Warning, "fstream-close unknown file-id ... ignoring.");
+          }
+        }
+        else if (typ == XrdXrootdMonFileHdr::isDisc)
+        {
+          user = server->FindUser(fid);
+          if (user)
+          {
+            disconnect_user_and_close_open_files(user, server, time);
+          }
+          else
+          {
+            log.Form(ZLog::L_Warning, "fstream-disconnect unknown user-id ... ignoring.");
+          }
+        }
+        else
+        {
+          log.Form(ZLog::L_Error, "Unknown / unexpected message type %d in fstream message.", typ);
+        }
 
-	if (user)  user_map[user] = time;
-	if (file)  file_map[file] = time;
+        if (user)  user_map[user] = time;
+        if (file)  file_map[file] = time;
       } // for fstream entries
 
       for (std::map<XrdUser*, GTime>::iterator i = user_map.begin(); i != user_map.end(); ++i)
       {
-	GLensReadHolder _lck(i->first);
-	i->first->SetLastMsgTime(i->second);
+        GLensReadHolder _lck(i->first);
+        i->first->SetLastMsgTime(i->second);
       }
       for (std::map<XrdFile*, GTime>::iterator i = file_map.begin(); i != file_map.end(); ++i)
       {
-	GLensReadHolder _lck(i->first);
-	i->first->SetLastMsgTime(i->second);
+        GLensReadHolder _lck(i->first);
+        i->first->SetLastMsgTime(i->second);
       }
 
     } // else if -- 'f' fstream message handling
@@ -1399,7 +1399,7 @@ void XrdMonSucker::CleanUpDeadServers()
         log.SetTime(GTime::ApproximateTime());
         log.Form("Removing unactive server '%s'.", server->GetName());
 
-	disconnect_server(server, domain, now);
+        disconnect_server(server, domain, now);
       }
 
       server->DecEyeRefCount();
@@ -1433,8 +1433,8 @@ void XrdMonSucker::CleanUpNoIdentServers()
       {
         GLensReadHolder _lck(server);
 
-	ident_delta = server->GetAvgSrvIdDelta();
-	if (ident_delta <= 0) goto done;
+        ident_delta = server->GetAvgSrvIdDelta();
+        if (ident_delta <= 0) goto done;
 
         delta = (Int_t) (now - server->RefLastMsgTime()).GetSec();
       }
@@ -1443,7 +1443,7 @@ void XrdMonSucker::CleanUpNoIdentServers()
         log.SetTime(GTime::ApproximateTime());
         log.Form("Removing unactive server '%s'.", server->GetName());
 
-	disconnect_server(server, domain, now);
+        disconnect_server(server, domain, now);
       }
     done:
       server->DecEyeRefCount();

@@ -25,14 +25,14 @@ protected:
   // ZGlass::mName used for siteName.
   // ZGlass::mTitle is sitename@location (unless the two are equal, then as name).
 
-  TString	mLocation;	// X{GS} 7 TextOut()
-  TString	mDomain;	// X{GS} 7 TextOut()
+  TString       mLocation;      // X{GS} 7 TextOut()
+  TString       mDomain;        // X{GS} 7 TextOut()
 
-  // Int_t	mSiteId;	// X{GS} 7 ValOut()
-  // Int_t	mMasterHostId;	// X{GS} 7 ValOut()
+  // Int_t      mSiteId;        // X{GS} 7 ValOut()
+  // Int_t      mMasterHostId;  // X{GS} 7 ValOut()
 
-  Float_t	mLatitude;	// X{GS} 7 ValOut()
-  Float_t	mLongitude;	// X{GS} 7 ValOut()
+  Float_t       mLatitude;      // X{GS} 7 ValOut()
+  Float_t       mLongitude;     // X{GS} 7 ValOut()
 
   Int_t         mSiteSize;      // X{GS} 7 ValOut()
 

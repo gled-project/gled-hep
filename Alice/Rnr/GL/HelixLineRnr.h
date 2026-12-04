@@ -67,7 +67,7 @@ struct Helix {
 
 
   void step(Float_t &vx, Float_t &vy, Float_t &vz, 
-	    Float_t &px, Float_t &py, Float_t &pz) 
+            Float_t &px, Float_t &py, Float_t &pz) 
   {
     fN++;
     vx += (px*sin - py*(1 - cos))/fA + x_off;
@@ -83,8 +83,8 @@ struct Helix {
 
 
   Bool_t loop_from_to(Float_t &vx, Float_t &vy, Float_t &vz, 
-		      Float_t &px, Float_t &py, Float_t &pz, 
-		      Float_t ex, Float_t ey, Float_t ez)
+                      Float_t &px, Float_t &py, Float_t &pz, 
+                      Float_t ex, Float_t ey, Float_t ez)
   {
         
     if (TMath::Abs(ez) > fRnrMod->mMaxZ) {
@@ -106,21 +106,21 @@ struct Helix {
       glVertex3f(vx,vy,vz);
 
       if(nsteps > 0){
-	Float_t xf  = vx + (px*sinf - py*(1 - cosf))/fA;  
-	Float_t yf =  vy + (py*sinf + px*(1 - cosf))/fA;
-	x_off =  (ex - xf)/fnsteps;
-	y_off =  (ey - yf)/fnsteps;
-	for (Int_t l=0; l<nsteps; l++) {
-	  if (vx*vx+vy*vy > fRnrMod->mMaxR*fRnrMod->mMaxR) {
-	    glEnd(); return false;
-	  }
-	  step(vx,vy,vz,px,py,pz); 
-	}
-	 
+        Float_t xf  = vx + (px*sinf - py*(1 - cosf))/fA;  
+        Float_t yf =  vy + (py*sinf + px*(1 - cosf))/fA;
+        x_off =  (ex - xf)/fnsteps;
+        y_off =  (ey - yf)/fnsteps;
+        for (Int_t l=0; l<nsteps; l++) {
+          if (vx*vx+vy*vy > fRnrMod->mMaxR*fRnrMod->mMaxR) {
+            glEnd(); return false;
+          }
+          step(vx,vy,vz,px,py,pz); 
+        }
+         
       }
       Float_t fu = TMath::Sqrt((vx-ex)*(vx-ex)+(vy-ey)*(vy-ey) +(vz-ez)*(vz-ez));
       glTexCoord2f(fN*stex + fu/fRnrMod->mTexFactor + fRnrMod->mTexUCoor,
-		   fRnrMod->mTexVCoor);
+                   fRnrMod->mTexVCoor);
       vx = ex; vy = ey; vz = ez; 
       glVertex3f(vx,vy,vz);
       glEnd();
@@ -146,7 +146,7 @@ struct Helix {
   }
     
   Bool_t loop_to_bounds(Float_t &vx, Float_t &vy, Float_t &vz, 
-			Float_t &px, Float_t &py, Float_t &pz)
+                        Float_t &px, Float_t &py, Float_t &pz)
   {
     set_bounds(vx,vy,vz);
     if(NMax > 0){
@@ -155,17 +155,17 @@ struct Helix {
       glVertex3f(vx, vy, vz);
       Float_t tx,ty;
       while(fN < NMax){
-	tx = vx + (px*sin - py*(1 - cos))/fA + x_off;
-	ty = vy + (py*sin + px*(1 - cos))/fA + y_off;
-	
-	if (crosR && tx*tx+ty*ty > fRnrMod->mMaxR*fRnrMod->mMaxR) {
-	  glEnd(); return false;
-	}
-	if(TMath::Abs(vz + fLam*TMath::Abs(fR*fPhiStep)) > fRnrMod->mMaxZ) {
-	  glEnd(); return false;
-	}
+        tx = vx + (px*sin - py*(1 - cos))/fA + x_off;
+        ty = vy + (py*sin + px*(1 - cos))/fA + y_off;
+        
+        if (crosR && tx*tx+ty*ty > fRnrMod->mMaxR*fRnrMod->mMaxR) {
+          glEnd(); return false;
+        }
+        if(TMath::Abs(vz + fLam*TMath::Abs(fR*fPhiStep)) > fRnrMod->mMaxZ) {
+          glEnd(); return false;
+        }
 
-	step(vx,vy,vz,px,py,pz);
+        step(vx,vy,vz,px,py,pz);
       }
       glEnd();
       return true;
@@ -184,7 +184,7 @@ struct Line {
   PRSBase * fRnrMod;  // RnrMod data 
 
   void draw_to(Float_t &x0, Float_t &y0, Float_t &z0,
-	       Float_t  x1, Float_t  y1, Float_t  z1)
+               Float_t  x1, Float_t  y1, Float_t  z1)
   {
     glBegin(GL_LINES);
     glTexCoord2f(fRnrMod->mTexUCoor, fRnrMod->mTexVCoor);
@@ -195,7 +195,7 @@ struct Line {
 
     glTexCoord2f(u + fRnrMod->mTexUCoor, fRnrMod->mTexVCoor);
     glVertex3f(x0, y0, z0);
-    glEnd();	
+    glEnd();    
   }
   
   Bool_t in_bounds(Float_t ex, Float_t ey, Float_t ez)
@@ -207,7 +207,7 @@ struct Line {
   }
 
   Float_t get_bounds_time(Float_t vx, Float_t vy, Float_t vz,
-			  Float_t px, Float_t py, Float_t pz)
+                          Float_t px, Float_t py, Float_t pz)
   {
     Float_t tZ,Tb = 0;
     // time where particle intersect +/- mMaxZ
@@ -227,7 +227,7 @@ struct Line {
       Double_t D_sqrt=TMath::Sqrt(D);
       tR = ( -b - D_sqrt )/(2*a);
       if( tR < 0) {
-	tR = ( -b + D_sqrt )/(2*a);
+        tR = ( -b + D_sqrt )/(2*a);
       }
 
       // compare the two times

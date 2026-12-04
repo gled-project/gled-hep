@@ -18,10 +18,10 @@ private:
   void _init();
 
 protected:
-  TString   mJobname;	// X{GS} 7 TextOut()
-  TString   mUsername;	// X{GS} 7 TextOut()
-  TString   mStatus;	// X{GS} 7 TextOut()
-  TString   mDateStr;	// X{GS} 7 TextOut()
+  TString   mJobname;   // X{GS} 7 TextOut()
+  TString   mUsername;  // X{GS} 7 TextOut()
+  TString   mStatus;    // X{GS} 7 TextOut()
+  TString   mDateStr;   // X{GS} 7 TextOut()
 
 public:
   AEVJobRep(const Text_t* n="AEVJobRep", const Text_t* t=0) :

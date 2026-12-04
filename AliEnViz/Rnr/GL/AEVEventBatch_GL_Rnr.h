@@ -15,7 +15,7 @@ private:
   void _init();
 
 protected:
-  AEVEventBatch*	mAEVEventBatch;
+  AEVEventBatch*        mAEVEventBatch;
 
 public:
   AEVEventBatch_GL_Rnr(AEVEventBatch* idol) : ZNode_GL_Rnr(idol), mAEVEventBatch(idol) { _init(); }

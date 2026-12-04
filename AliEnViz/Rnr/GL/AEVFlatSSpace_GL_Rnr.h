@@ -15,7 +15,7 @@ private:
   void _init();
 
 protected:
-  AEVFlatSSpace*	mAEVFlatSSpace;
+  AEVFlatSSpace*        mAEVFlatSSpace;
 
 public:
   AEVFlatSSpace_GL_Rnr(AEVFlatSSpace* idol) : Board_GL_Rnr(idol), mAEVFlatSSpace(idol) { _init(); }

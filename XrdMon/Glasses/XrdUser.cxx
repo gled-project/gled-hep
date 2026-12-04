@@ -32,7 +32,7 @@ XrdUser::XrdUser(const TString& n, const TString& t) :
 }
 
 XrdUser::XrdUser(const TString& n, const TString& t,
-		 const TString& dn, const TString& vo, const TString& ro, const TString& gr,
+                 const TString& dn, const TString& vo, const TString& ro, const TString& gr,
                  const TString& su, const TString& fh, const TString& fd, Bool_t num_host,
                  const GTime& st) :
   ZList(n, t),

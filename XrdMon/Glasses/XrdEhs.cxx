@@ -410,11 +410,11 @@ void XrdEhs::ServePage(SSocket* sock)
       if (nsa < 1 || nsa > 2)
         throw _eh + "URL parameter error: '" + sa[n] + "'.";
       if (nsa == 2) {
-	xxx += GForm("%2d. '%s' = '%s'<p>", n + 1, sv[0].Data(), sv[1].Data());
-	args_map[sv[0]] = sv[1];
+        xxx += GForm("%2d. '%s' = '%s'<p>", n + 1, sv[0].Data(), sv[1].Data());
+        args_map[sv[0]] = sv[1];
       } else {
-	xxx += GForm("%2d. '%s' = '1'<p>", n + 1, sv[0].Data());
-	args_map[sv[0]] = "1";
+        xxx += GForm("%2d. '%s' = '1'<p>", n + 1, sv[0].Data());
+        args_map[sv[0]] = "1";
       }
     }
   }

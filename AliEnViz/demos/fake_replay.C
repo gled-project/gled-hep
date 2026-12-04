@@ -101,10 +101,10 @@ void fake_replay()
   gled_viz->SetRnrMod(find_rnrmod("NamesOff"));
   gled_viz->SetTexture(find_texture("Gled"));
   gled_viz->MakeLissajou(0, TMath::TwoPi(), 16,
-			 0.7, 2, 0,
-			 0.7, 3, 0,
-			 0.7, 2, TMath::Pi()/2,
-			 0.1);
+                         0.7, 2, 0,
+                         0.7, 3, 0,
+                         0.7, 2, TMath::Pi()/2,
+                         0.1);
   gled_viz->SetDtexU(0.05);
   gled_viz->SetRenormLen(true);
 
@@ -269,31 +269,31 @@ void fake_replay()
 
       but2->SetRnrElements(false);
       {
-	SGridStepper sstep(0);
-	sstep.Subtract(top_step);
-	sstep.SetDs(step_dx, step_dy, 1);
-	sstep.SetNs(4, 4, 1);
+        SGridStepper sstep(0);
+        sstep.Subtract(top_step);
+        sstep.SetDs(step_dx, step_dy, 1);
+        sstep.SetNs(4, 4, 1);
 
-	CREATE_ADD_GLASS(but12, WGlButton, but2, "Pause", 0);
-	sstep.SetNodeAdvance(but12);
-	but12->SetCbackAlpha(dd);
-	but12->SetCbackMethodName("PauseJobReplay");
+        CREATE_ADD_GLASS(but12, WGlButton, but2, "Pause", 0);
+        sstep.SetNodeAdvance(but12);
+        but12->SetCbackAlpha(dd);
+        but12->SetCbackMethodName("PauseJobReplay");
 
-	CREATE_ADD_GLASS(but13, WGlButton, but2, "Resume", 0);
-	sstep.SetNodeAdvance(but13);
-	but13->SetCbackAlpha(dd);
-	but13->SetCbackMethodName("DoJobReplay");
+        CREATE_ADD_GLASS(but13, WGlButton, but2, "Resume", 0);
+        sstep.SetNodeAdvance(but13);
+        but13->SetCbackAlpha(dd);
+        but13->SetCbackMethodName("DoJobReplay");
 
-	CREATE_ADD_GLASS(but11, WGlButton, but2, "Finalize", 0);
-	sstep.SetNodeAdvance(but11);
-	but11->SetCbackAlpha(dd);
-	but11->SetCbackMethodName("FinalizeJob");
+        CREATE_ADD_GLASS(but11, WGlButton, but2, "Finalize", 0);
+        sstep.SetNodeAdvance(but11);
+        but11->SetCbackAlpha(dd);
+        but11->SetCbackMethodName("FinalizeJob");
 
-	CREATE_ADD_GLASS(back, WGlButton, but2, "Exit Replay ", 0);
-	sstep.SetNodeAdvance(back);
-	back->SetCbackAlpha(dd);
-	back->SetCbackBeta(but2);
-	back->SetCbackMethodName("ExitReplayMenu");
+        CREATE_ADD_GLASS(back, WGlButton, but2, "Exit Replay ", 0);
+        sstep.SetNodeAdvance(back);
+        back->SetCbackAlpha(dd);
+        back->SetCbackBeta(but2);
+        back->SetCbackMethodName("ExitReplayMenu");
       }
       step.Step();
 

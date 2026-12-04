@@ -137,10 +137,10 @@ void solar_suck()
   gled_viz->SetRnrMod(find_rnrmod("NamesOff"));
   gled_viz->SetTexture(find_texture("Gled"));
   gled_viz->MakeLissajou(0, TMath::TwoPi(), 16,
-			 50, 2, 0,
-			 50, 3, 0,
-			 50, 2, TMath::Pi()/2,
-			 10);
+                         50, 2, 0,
+                         50, 3, 0,
+                         50, 2, TMath::Pi()/2,
+                         10);
   gled_viz->SetDtexU(0.1);
   gled_viz->SetRenormLen(true);
 

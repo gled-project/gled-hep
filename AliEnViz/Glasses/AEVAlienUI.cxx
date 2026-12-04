@@ -40,7 +40,7 @@ void AEVAlienUI::AdEnlightenment()
   PARENT_GLASS::AdEnlightenment();
   if(mSites == 0) {
     assign_link<ZNameMap>(mSites, FID(), "AliEn Sites",
-			  GForm("AliEn Sites of %s", GetName()));
+                          GForm("AliEn Sites of %s", GetName()));
     mSites->SetElementFID(AEVSite::FID());
     mSites->SetMIRActive(false);
   }
@@ -72,10 +72,10 @@ void AEVAlienUI::Connect()
       mBDP.read_line();
       mBDP.close_fifos();
       if(mir) {
-	throw(_eh + "initialization error: " + mBDP.fRB);
+        throw(_eh + "initialization error: " + mBDP.fRB);
       } else {
-	ISerr(_eh + "initialization error: " + mBDP.fRB);
-	return;
+        ISerr(_eh + "initialization error: " + mBDP.fRB);
+        return;
       }
     }
     mBDP.open_AtoB();
@@ -128,9 +128,9 @@ void AEVAlienUI::ImportSites(const Text_t* partition)
       s.SetLongitude(mBDP.read_double());
 
       if(s.mName.CompareTo(s.mLocation) == 0)
-	s.SetTitle(s.mName);
+        s.SetTitle(s.mName);
       else
-	s.SetTitle(GForm("%s@%s", s.mName.Data(), s.mLocation.Data()));
+        s.SetTitle(GForm("%s@%s", s.mName.Data(), s.mLocation.Data()));
 
     ZNameMap* l = new ZNameMap("AliEn Sites", GForm("Nests of %s", GetName()));
     l->SetElementFID(AEVSite::FID());
@@ -186,8 +186,8 @@ void AEVAlienUI::LoadSites(const Text_t* file)
 /**************************************************************************/
 
 void AEVAlienUI::FindExCountFilesPerSite(std::map<std::string,int>& cmap,
-					 const Text_t* path,
-					 const Text_t* wcard)
+                                         const Text_t* path,
+                                         const Text_t* wcard)
 {
   static const Exc_t _eh("AEVAlienUI::FindEx ");
   using namespace AEV_NS;

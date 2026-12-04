@@ -15,7 +15,7 @@ private:
   void _init();
 
 protected:
-  AEVDistAnRep*	mAEVDistAnRep;
+  AEVDistAnRep* mAEVDistAnRep;
 
 public:
   AEVDistAnRep_GL_Rnr(AEVDistAnRep* idol) : ZNode_GL_Rnr(idol), mAEVDistAnRep(idol) { _init(); }

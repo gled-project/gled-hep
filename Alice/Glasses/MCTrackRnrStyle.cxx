@@ -90,7 +90,7 @@ ZColor MCTrackRnrStyle::GetPdgColor(Int_t pdg)
     if ((i3 == 0) && ( i4 < 2)){
       col = mMesCol; // quarks: i1,i2 (spin = i0)
       if(i1 == 3 || i2 == 3)
-	col.g(1);
+        col.g(1);
     } // barion
     else if ( i2 >= i1 && i3 >= i2 ) {
       col = mBarCol; // quarks: i1,i2, i3 (spin = i0))
@@ -114,11 +114,11 @@ ZImage* MCTrackRnrStyle::GetPdgTexture(Int_t pdg)
     // meson
     if ((i3 == 0) && (i4 < 2)) {
       if (i1 == 3 || i2 == 3)
-	return *mTexture;   
+        return *mTexture;   
     } // barion
     else if (i2 >= i1 && i3 >= i2) {
       if (i1 == 3 || i2 == 3 || i3 == 3)
-	return *mTexture;
+        return *mTexture;
     }
   }
   return 0;

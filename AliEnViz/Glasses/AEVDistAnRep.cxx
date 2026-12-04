@@ -233,7 +233,7 @@ void AEVDistAnRep::InitJob(AEVJobRep* job)
     TPMERegexp params("\\s*,\\s*");
     Int_t n_params = params.Split(l.front().fValue);
     printf("  site=%s, n_params=%d: %s\n", sites[s].Data(), n_params,
-	   l.front().fValue.Data());
+           l.front().fValue.Data());
 
     AEVSite*       site    = new AEVSite(sites[s]);
     AEVEventBatch* evbatch = new AEVEventBatch(sites[s], GForm("EvBatch for %s", sites[s].Data()));
@@ -242,32 +242,32 @@ void AEVDistAnRep::InitJob(AEVJobRep* job)
     for(int p=0; p<n_params; ++p) {
       Int_t n = keyval.Split(params[p]);
       if(n != 2) {
-	printf("split problems with %s\n", params[p].Data());
-	continue;
+        printf("split problems with %s\n", params[p].Data());
+        continue;
       }
       printf("    '%s' = '%s'\n", keyval[0].Data(), keyval[1].Data());
 
       if(keyval[0] == "location") {
-	site->SetLocation(keyval[1]);
+        site->SetLocation(keyval[1]);
       }
       // !!! Watch this !!! Wrong stuff stored in monalisa.
       else if(keyval[0] == "longitude") {
-	site->SetLatitude(atof(keyval[1]));
+        site->SetLatitude(atof(keyval[1]));
       }
       else if(keyval[0] == "latitude") {
-	site->SetLongitude(atof(keyval[1]));
+        site->SetLongitude(atof(keyval[1]));
       }
       else if(keyval[0] == "entries") {
-	Int_t ent = atoi(keyval[1]);
-	total_entries += ent;
-	evbatch->Reinit(ent);
+        Int_t ent = atoi(keyval[1]);
+        total_entries += ent;
+        evbatch->Reinit(ent);
       }
       else if(keyval[0] == "datasize") {
-	Double_t siz = atol(keyval[1])/1024.0/1024.0;
-	evbatch->SetDataSizeMB(siz);
+        Double_t siz = atol(keyval[1])/1024.0/1024.0;
+        evbatch->SetDataSizeMB(siz);
       }
       else {
-	printf("unknown paramater '%s'\n", keyval[0].Data());
+        printf("unknown paramater '%s'\n", keyval[0].Data());
       }
     }
 
@@ -411,7 +411,7 @@ void AEVDistAnRep::StudyJobHistory(Bool_t dump_p)
 
   if(dump_p) {
     printf("%sjobname='%s' jobid='%s' entries=%zd\n", _eh.Data(),
-	   mJobName.Data(), mJobId.Data(), mHistory.size());
+           mJobName.Data(), mJobId.Data(), mHistory.size());
     for(lMonaEntry_i i=mHistory.begin(); i!=mHistory.end(); ++i)
       printf("  %-32s %12s %s\n", i->fParam.Data(), i->fValue.Data(), i->fDateStr.Data());
   }
@@ -420,7 +420,7 @@ void AEVDistAnRep::StudyJobHistory(Bool_t dump_p)
 /**************************************************************************/
 
 AEVProcessViz* AEVDistAnRep::find_or_crete_procviz(const TString& proc,
-						   const TString& site)
+                                                   const TString& site)
 {
   static const Exc_t _eh("AEVDistAnRep::find_or_crete_procviz ");
 
@@ -493,20 +493,20 @@ Int_t AEVDistAnRep::ReplayJobFromHistory()
 
     if(me.fTime > mReplayTime) {
       Double_t sleep_sec = (me.fTime - mReplayTime).ToDouble() *
-	mReplayDuration / mProcDuration;
+        mReplayDuration / mProcDuration;
       if(sleep_sec > mReplayMaxWait)
-	sleep_sec = mReplayMaxWait;
+        sleep_sec = mReplayMaxWait;
       printf("sleeping for %.3lf ms\n", sleep_sec);
       mReplayCond.TimedWait(GTime(sleep_sec, 0));
 
       GLensWriteHolder wrlck(this);
       if(bInReplay == false) {
-	printf("replay stopped, returning\n");
-	break;
+        printf("replay stopped, returning\n");
+        break;
       }
       mReplayTime = me.fTime;
       mReplayPos  = (mReplayTime - mProcStart).ToDouble()*
-	mReplayDuration/mProcDuration;
+        mReplayDuration/mProcDuration;
       Stamp(FID());
     }
     mHistory.pop_front();
@@ -516,34 +516,34 @@ Int_t AEVDistAnRep::ReplayJobFromHistory()
     try {
 
       if(me.fParam == "status") {
-	if(me.fValue == "STARTED") {
-	  continue;
-	}
-	else if(me.fValue == "DONE") {
-	  // This is not present
-	  // !!! finalize all
-	  // ??? break ??? history should be empty anyway
-	}
-	// RESET ???
-	// STARTED can be ignored
-	continue;
+        if(me.fValue == "STARTED") {
+          continue;
+        }
+        else if(me.fValue == "DONE") {
+          // This is not present
+          // !!! finalize all
+          // ??? break ??? history should be empty anyway
+        }
+        // RESET ???
+        // STARTED can be ignored
+        continue;
       }
 
       Int_t m1, m2;
       m1 = proc_parname_re.Match(me.fParam);
       if(m1 != 3) {
-	printf("  m1=%d trouble, skipping\n", m1);
-	continue;
+        printf("  m1=%d trouble, skipping\n", m1);
+        continue;
       }
       printf("  proc_id='%s', subparam='%s'\n",
-	     proc_parname_re[1].Data(), proc_parname_re[2].Data());
+             proc_parname_re[1].Data(), proc_parname_re[2].Data());
       m2 = site_subproc_re.Match(proc_parname_re[1]);
       if(m2 != 3) {
-	printf("  m2=%d trouble, skipping\n", m2);
-	continue;
+        printf("  m2=%d trouble, skipping\n", m2);
+        continue;
       }
       printf("  site='%s', subproc='%s'\n",
-	     site_subproc_re[1].Data(), site_subproc_re[2].Data());
+             site_subproc_re[1].Data(), site_subproc_re[2].Data());
 
       TString proc    = proc_parname_re[1];
       TString parname = proc_parname_re[2];
@@ -554,54 +554,54 @@ Int_t AEVDistAnRep::ReplayJobFromHistory()
       AEVEventBatch* eb = pv->GetBatch();
 
       if(parname == "status") {
-	printf("  status = %s\n", me.fValue.Data());
-	if(me.fValue == "PROCESSING") {
-	  // All is done when first record for process is received.
-	  // See above.
-	}
-	else if(me.fValue == "DONE") {
-	  { GLensWriteHolder wrlck(eb);
-	    eb->DecProcessing();
+        printf("  status = %s\n", me.fValue.Data());
+        if(me.fValue == "PROCESSING") {
+          // All is done when first record for process is received.
+          // See above.
+        }
+        else if(me.fValue == "DONE") {
+          { GLensWriteHolder wrlck(eb);
+            eb->DecProcessing();
 
-	    if(eb->IsDone()) {
-	      eb->Finalize();
-	      mBatchState.IncNOK(1);
-	      Stamp(FID());
-	    }
-	  }
-	  { GLensWriteHolder wrlck(pv);
-	    pv->AnimateDisconnect(1 / mConnectTime, true);
-	  }
-	}
+            if(eb->IsDone()) {
+              eb->Finalize();
+              mBatchState.IncNOK(1);
+              Stamp(FID());
+            }
+          }
+          { GLensWriteHolder wrlck(pv);
+            pv->AnimateDisconnect(1 / mConnectTime, true);
+          }
+        }
       }
       else if(parname == "entries") {
-	Int_t ents  = atoi(me.fValue.Data());
-	Int_t delta = ents - pv->GetEntsDone();
-	printf("  entries = %d, delta = %d\n", ents, delta);
-	if(delta != 0) {
-	  eb->mEvState.IncNOK(delta);
-	  eb->Stamp(AEVEventBatch::FID());
-	  mEventState.IncNOK(delta);
-	  Stamp(FID());
-	  pv->SetEntsDone(ents);
-	  {
-	    GLensWriteHolder tube_lck(pv);
-	    pv->MakeTraveler();
-	  }
-	}
+        Int_t ents  = atoi(me.fValue.Data());
+        Int_t delta = ents - pv->GetEntsDone();
+        printf("  entries = %d, delta = %d\n", ents, delta);
+        if(delta != 0) {
+          eb->mEvState.IncNOK(delta);
+          eb->Stamp(AEVEventBatch::FID());
+          mEventState.IncNOK(delta);
+          Stamp(FID());
+          pv->SetEntsDone(ents);
+          {
+            GLensWriteHolder tube_lck(pv);
+            pv->MakeTraveler();
+          }
+        }
       }
       else if(parname == "datasize") {
-	Float_t megs  = atof(me.fValue.Data())/1024/1024;
-	Float_t delta = megs - pv->GetMegsDone();
-	printf("  megs = %lf\n", megs);
-	if(delta != 0) {
-	  eb->mDataDoneMB = megs;
-	  eb->Stamp(AEVEventBatch::FID());
-	  pv->SetMegsDone(megs);
-	}
+        Float_t megs  = atof(me.fValue.Data())/1024/1024;
+        Float_t delta = megs - pv->GetMegsDone();
+        printf("  megs = %lf\n", megs);
+        if(delta != 0) {
+          eb->mDataDoneMB = megs;
+          eb->Stamp(AEVEventBatch::FID());
+          pv->SetMegsDone(megs);
+        }
       }
       else {
-	printf("  unknown parameter name\n");
+        printf("  unknown parameter name\n");
       }
 
     } catch(Exc_t& exc) {
@@ -702,69 +702,69 @@ Int_t AEVDistAnRep::FakeReplayJobFromHistory()
 
       Int_t born_procs = delta_nproc;
       while(born_procs-- > 0) {
-	TString new_name(GForm("%s-%d", eb->GetName(), ebi->all_proc_count++));
-	AEVProcessViz* pv = 0;
-	{
-	  AEVSiteViz* sv = mDemoDriver->GetMapViz()->FindSiteViz(eb->GetName());
-	  if(sv == 0)
-	    throw(_eh + "site-viz for '" + eb->GetName() + "' not found.");
+        TString new_name(GForm("%s-%d", eb->GetName(), ebi->all_proc_count++));
+        AEVProcessViz* pv = 0;
+        {
+          AEVSiteViz* sv = mDemoDriver->GetMapViz()->FindSiteViz(eb->GetName());
+          if(sv == 0)
+            throw(_eh + "site-viz for '" + eb->GetName() + "' not found.");
 
-	  pv = new AEVProcessViz(new_name);
-	  mQueen->CheckIn(pv);
-	  pv->SetParent(this);
-	  pv->SetNodeA(sv);
-	  pv->SetNodeB(mDemoDriver->GetMonaViz()->GetParent());
-	  pv->SetBatch(eb);
-	  // mDemoDriver->setup_tube(pv, "PROOF");
-	  mDemoDriver->setup_tube(pv, "Red2Yellow");
-	  pv->SetTexUScale(5);
-	  pv->SetDtexU(-0.5);
-	  pv->SetDefVelocity(1 / mTravelTime);
-	  pv->SetMinWaitTime(mWaitTime);
-	  mDemoDriver->animate_tube(pv);
-	  {
-	    GLensWriteHolder wrlck(this);
-	    mProcVizes->Add(pv);
-	  }
-	  GLensWriteHolder wrlck(pv);
-	  pv->AnimateConnect(1 / mConnectTime);
-	}
-	ebi->proc_vector.push_back(pv);
+          pv = new AEVProcessViz(new_name);
+          mQueen->CheckIn(pv);
+          pv->SetParent(this);
+          pv->SetNodeA(sv);
+          pv->SetNodeB(mDemoDriver->GetMonaViz()->GetParent());
+          pv->SetBatch(eb);
+          // mDemoDriver->setup_tube(pv, "PROOF");
+          mDemoDriver->setup_tube(pv, "Red2Yellow");
+          pv->SetTexUScale(5);
+          pv->SetDtexU(-0.5);
+          pv->SetDefVelocity(1 / mTravelTime);
+          pv->SetMinWaitTime(mWaitTime);
+          mDemoDriver->animate_tube(pv);
+          {
+            GLensWriteHolder wrlck(this);
+            mProcVizes->Add(pv);
+          }
+          GLensWriteHolder wrlck(pv);
+          pv->AnimateConnect(1 / mConnectTime);
+        }
+        ebi->proc_vector.push_back(pv);
       }
       Int_t balls = delta_ndone;
       while(balls-- > 0) {
-	int nproc = ebi->all_proc_count  - ebi->done_proc_count;
-	int pos   = ebi->done_proc_count + int(nproc*gen.Rndm());
-	// printf("  Shoot: pos=%d ndone=%d nall=%d\n", pos, ebi->done_proc_count, ebi->all_proc_count);
-	AEVProcessViz* pv = ebi->proc_vector[pos];
-	GLensWriteHolder tube_lck(pv);
-	pv->MakeTraveler();
+        int nproc = ebi->all_proc_count  - ebi->done_proc_count;
+        int pos   = ebi->done_proc_count + int(nproc*gen.Rndm());
+        // printf("  Shoot: pos=%d ndone=%d nall=%d\n", pos, ebi->done_proc_count, ebi->all_proc_count);
+        AEVProcessViz* pv = ebi->proc_vector[pos];
+        GLensWriteHolder tube_lck(pv);
+        pv->MakeTraveler();
       }
       Int_t died_procs = delta_nproc;
       while(died_procs++ < 0) {
-	int pos = ebi->done_proc_count++;
-	AEVProcessViz* pv = ebi->proc_vector[pos];
-	GLensWriteHolder wrlck(pv);
-	pv->AnimateDisconnect(1 / mConnectTime, true);
+        int pos = ebi->done_proc_count++;
+        AEVProcessViz* pv = ebi->proc_vector[pos];
+        GLensWriteHolder wrlck(pv);
+        pv->AnimateDisconnect(1 / mConnectTime, true);
       }
 
       if(delta_ndone != 0) {
-	mEventState.IncNOK(delta_nok);
-	mEventState.IncNFail(delta_nfail);
-	mEventState.IncNProc(delta_nproc);
-	Stamp(FID());
+        mEventState.IncNOK(delta_nok);
+        mEventState.IncNFail(delta_nfail);
+        mEventState.IncNProc(delta_nproc);
+        Stamp(FID());
       }
 
       if(eb->RefEvState().GetNToDo() == 0) {
-	// printf("Site='%s' FINISHED\n", eb->GetName());
-	std::list<EvBatchInfo>::iterator i = ebi--;
-	// assert no more connections?
-	eb_infos.erase(i);
-	{ GLensWriteHolder wrlck(eb);
-	  eb->Finalize();
-	  mBatchState.IncNOK(1);
-	  Stamp(FID());
-	}
+        // printf("Site='%s' FINISHED\n", eb->GetName());
+        std::list<EvBatchInfo>::iterator i = ebi--;
+        // assert no more connections?
+        eb_infos.erase(i);
+        { GLensWriteHolder wrlck(eb);
+          eb->Finalize();
+          mBatchState.IncNOK(1);
+          Stamp(FID());
+        }
       }
 
       n_todo += eb->RefEvState().GetNToDo();
@@ -775,12 +775,12 @@ Int_t AEVDistAnRep::FakeReplayJobFromHistory()
       Eventor* etor = mDemoDriver->GetAnimator();
       Double_t tstart = etor->GetInternalTime();
       do {
-	mReplayCond.TimedWait(GTime::MiliSec(200));
-	GLensWriteHolder wrlck(this);
-	if(bInReplay == false) {
-	  printf("replay stopped, returning\n");
-	  break;
-	}
+        mReplayCond.TimedWait(GTime::MiliSec(200));
+        GLensWriteHolder wrlck(this);
+        if(bInReplay == false) {
+          printf("replay stopped, returning\n");
+          break;
+        }
       } while (etor->GetInternalTime() - tstart < 1.4);
     }
 
@@ -824,13 +824,13 @@ void AEVDistAnRep::FinalizeJob()
     Stepper<AEVProcessViz> s(*mProcVizes);
     while(s.step()) {
       if(s->GetConnectionStauts() == WSTube::CS_Connected) {
-	AEVEventBatch* eb = s->GetBatch();
-	{ GLensWriteHolder wrlck(eb);
-	  eb->DecProcessing();
-	}
-	{ GLensWriteHolder wrlck(*s);
-	  s->AnimateDisconnect(1 / mConnectTime, true);
-	}
+        AEVEventBatch* eb = s->GetBatch();
+        { GLensWriteHolder wrlck(eb);
+          eb->DecProcessing();
+        }
+        { GLensWriteHolder wrlck(*s);
+          s->AnimateDisconnect(1 / mConnectTime, true);
+        }
       }
     }
   }
@@ -839,13 +839,13 @@ void AEVDistAnRep::FinalizeJob()
     Stepper<AEVEventBatch> s(*mEvBatches);
     while(s.step()) {
       if(s->RefEvState().GetState() != 'F') {
-	GLensWriteHolder wrlck(*s);
-	s->Finalize();
-	if(s->RefEvState().GetNOK() > s->RefEvState().GetNAll()/2) {
-	  mBatchState.IncNOK(1);
-	} else {
-	  mBatchState.IncNFail(1);
-	}
+        GLensWriteHolder wrlck(*s);
+        s->Finalize();
+        if(s->RefEvState().GetNOK() > s->RefEvState().GetNAll()/2) {
+          mBatchState.IncNOK(1);
+        } else {
+          mBatchState.IncNFail(1);
+        }
       }
     }
   }
@@ -895,34 +895,34 @@ void AEVDistAnRep::FollowJob()
       AEVMlClient::MonaEntry& me = *mei;
 
       if(me.fParam == "status") {
-	if(me.fValue == "STARTED") {
-	  continue;
-	}
-	else if(me.fValue == "DONE") {
-	  // This is not present
-	  // !!! finalize all
-	  // ??? break ??? history should be empty anyway
-	}
-	// RESET ???
-	// STARTED can be ignored
-	continue;
+        if(me.fValue == "STARTED") {
+          continue;
+        }
+        else if(me.fValue == "DONE") {
+          // This is not present
+          // !!! finalize all
+          // ??? break ??? history should be empty anyway
+        }
+        // RESET ???
+        // STARTED can be ignored
+        continue;
       }
 
       Int_t m1, m2;
       m1 = proc_parname_re.Match(me.fParam);
       if(m1 != 3) {
-	printf("  m1=%d trouble, skipping\n", m1);
-	continue;
+        printf("  m1=%d trouble, skipping\n", m1);
+        continue;
       }
       printf("  proc_id='%s', subparam='%s'\n",
-	     proc_parname_re[1].Data(), proc_parname_re[2].Data());
+             proc_parname_re[1].Data(), proc_parname_re[2].Data());
       m2 = site_subproc_re.Match(proc_parname_re[1]);
       if(m2 != 3) {
-	printf("  m2=%d trouble, skipping\n", m2);
-	continue;
+        printf("  m2=%d trouble, skipping\n", m2);
+        continue;
       }
       printf("  site='%s', subproc='%s'\n",
-	     site_subproc_re[1].Data(), site_subproc_re[2].Data());
+             site_subproc_re[1].Data(), site_subproc_re[2].Data());
 
       TString proc    = proc_parname_re[1];
       TString parname = proc_parname_re[2];
@@ -931,83 +931,83 @@ void AEVDistAnRep::FollowJob()
 
       proc_map[proc].fSite = site;
       if(parname == "status")
-	proc_map[proc].fStatus = me.fValue;
+        proc_map[proc].fStatus = me.fValue;
       else if(parname == "entries")
-	proc_map[proc].fEntsDone = atoi(me.fValue.Data());
+        proc_map[proc].fEntsDone = atoi(me.fValue.Data());
       else if(parname == "datasize")
-	proc_map[proc].fMegsDone = atof(me.fValue.Data())/1024/1024;
+        proc_map[proc].fMegsDone = atof(me.fValue.Data())/1024/1024;
 
     } // for mona entry
 
     for(std::map<TString, ProcInfo>::iterator pimi = proc_map.begin();
-	pimi != proc_map.end(); ++pimi)
+        pimi != proc_map.end(); ++pimi)
       {
-	const TString& proc = pimi->first;
-	ProcInfo&      pi   = pimi->second;
+        const TString& proc = pimi->first;
+        ProcInfo&      pi   = pimi->second;
 
-	AEVProcessViz* pv = 0;
-	if(pi.fStatus == "PROCESSING")
-	  pv = find_or_crete_procviz(proc, pi.fSite);
-	else
-	  pv = (AEVProcessViz*) mProcVizes->GetElementByName(proc);
-	AEVEventBatch* eb = (AEVEventBatch*) mEvBatches->GetElementByName(pi.fSite);
+        AEVProcessViz* pv = 0;
+        if(pi.fStatus == "PROCESSING")
+          pv = find_or_crete_procviz(proc, pi.fSite);
+        else
+          pv = (AEVProcessViz*) mProcVizes->GetElementByName(proc);
+        AEVEventBatch* eb = (AEVEventBatch*) mEvBatches->GetElementByName(pi.fSite);
 
-	if(pv != 0) {
-	  { // check num entries
-	    Int_t ents  = pi.fEntsDone;
-	    Int_t delta = ents - pv->GetEntsDone();
-	    if(delta != 0) {
-	      printf("  entries = %d, delta = %d\n", ents, delta);
-	      eb->mEvState.IncNOK(delta);
-	      eb->Stamp(AEVEventBatch::FID());
-	      mEventState.IncNOK(delta);
-	      Stamp(FID());
-	      pv->SetEntsDone(ents);
-	      {
-		GLensWriteHolder tube_lck(pv);
-		pv->MakeTraveler();
-	      }
-	    }
-	  }
-	  { // check num megs
-	    Float_t megs  = pi.fMegsDone;
-	    Float_t delta = megs - pv->GetMegsDone();
-	    printf("  megs = %lf\n", megs);
-	    if(delta != 0) {
-	      eb->mDataDoneMB = megs;
-	      eb->Stamp(AEVEventBatch::FID());
-	      pv->SetMegsDone(megs);
-	    }
-	  }
-	}
+        if(pv != 0) {
+          { // check num entries
+            Int_t ents  = pi.fEntsDone;
+            Int_t delta = ents - pv->GetEntsDone();
+            if(delta != 0) {
+              printf("  entries = %d, delta = %d\n", ents, delta);
+              eb->mEvState.IncNOK(delta);
+              eb->Stamp(AEVEventBatch::FID());
+              mEventState.IncNOK(delta);
+              Stamp(FID());
+              pv->SetEntsDone(ents);
+              {
+                GLensWriteHolder tube_lck(pv);
+                pv->MakeTraveler();
+              }
+            }
+          }
+          { // check num megs
+            Float_t megs  = pi.fMegsDone;
+            Float_t delta = megs - pv->GetMegsDone();
+            printf("  megs = %lf\n", megs);
+            if(delta != 0) {
+              eb->mDataDoneMB = megs;
+              eb->Stamp(AEVEventBatch::FID());
+              pv->SetMegsDone(megs);
+            }
+          }
+        }
 
-	if(pi.fStatus == "DONE") {
-	  if(first_entry) {
-	    Int_t delta = pi.fEntsDone;
-	    eb->mEvState.IncNOK(delta);
-	    eb->Stamp(AEVEventBatch::FID());
-	    mEventState.IncNOK(delta);
-	    Stamp(FID());
-	  } else {
-	    // if in procs, disconnect
-	    if(pv != 0) {
-	      { GLensWriteHolder wrlck(pv);
-		pv->AnimateDisconnect(1 / mConnectTime, true);
-	      }
-	      { GLensWriteHolder wrlck(eb);
-		eb->DecProcessing();
-	      }
-	    }
-	  }
-	} // if status == done
+        if(pi.fStatus == "DONE") {
+          if(first_entry) {
+            Int_t delta = pi.fEntsDone;
+            eb->mEvState.IncNOK(delta);
+            eb->Stamp(AEVEventBatch::FID());
+            mEventState.IncNOK(delta);
+            Stamp(FID());
+          } else {
+            // if in procs, disconnect
+            if(pv != 0) {
+              { GLensWriteHolder wrlck(pv);
+                pv->AnimateDisconnect(1 / mConnectTime, true);
+              }
+              { GLensWriteHolder wrlck(eb);
+                eb->DecProcessing();
+              }
+            }
+          }
+        } // if status == done
 
-	{ GLensWriteHolder wrlck(eb);
-	  if(eb->IsDone()) {
-	    eb->Finalize();
-	    mBatchState.IncNOK(1);
-	    Stamp(FID());
-	  }
-	}
+        { GLensWriteHolder wrlck(eb);
+          if(eb->IsDone()) {
+            eb->Finalize();
+            mBatchState.IncNOK(1);
+            Stamp(FID());
+          }
+        }
 
       } // for process map
 
@@ -1100,7 +1100,7 @@ void AEVDistAnRep::Process()
 }
 
 void AEVDistAnRep::UpdateProcStatus(TList* siteinfos,
-				    std::map<std::string,int>* siteevmap)
+                                    std::map<std::string,int>* siteevmap)
 {
   /*
   Int_t d_evs = 0, d_proc = 0, d_sites = 0;
@@ -1124,8 +1124,8 @@ void AEVDistAnRep::UpdateProcStatus(TList* siteinfos,
       lStr_t els;
       GledNS::split_string(cename, els, "::");
       if(els.size() != 3) {
-	printf("Safr for %s\n", cename.c_str());
-	continue;
+        printf("Safr for %s\n", cename.c_str());
+        continue;
       }
       els.pop_front();
       sitename = els.front();
@@ -1144,19 +1144,19 @@ void AEVDistAnRep::UpdateProcStatus(TList* siteinfos,
       Int_t ndone =  (Int_t)sni->GetEventsProcessed();
 
       if(ts.GetNOK() < ndone) {
-	Int_t delta = ndone - ts.GetNOK();
-	d_evs += delta;
-	ts.SetNOK(ndone);
-	if(ts.GetNToDo() < ts.GetNProc()) {
-	  d_proc += ts.GetNProc() - ts.GetNToDo();
-	  ts.SetNProc(ts.GetNToDo());
-	}
-	if(ts.GetNToDo() <= 0 && ts.GetState() != 'F') {
-	  d_sites += 1;
-	  ts.SetState('F');
-	}
-	eb->SetEvState(ts);
-	if(siteevmap) (*siteevmap)[sitename] = delta;
+        Int_t delta = ndone - ts.GetNOK();
+        d_evs += delta;
+        ts.SetNOK(ndone);
+        if(ts.GetNToDo() < ts.GetNProc()) {
+          d_proc += ts.GetNProc() - ts.GetNToDo();
+          ts.SetNProc(ts.GetNToDo());
+        }
+        if(ts.GetNToDo() <= 0 && ts.GetState() != 'F') {
+          d_sites += 1;
+          ts.SetState('F');
+        }
+        eb->SetEvState(ts);
+        if(siteevmap) (*siteevmap)[sitename] = delta;
       }
     }
     eb->WriteUnlock();
@@ -1186,7 +1186,7 @@ void AEVDistAnRep::StartProc()
   mEvBatches->CopyListByGlass<AEVEventBatch>(ebs);
   for(std::list<AEVEventBatch*>::iterator eb=ebs.begin(); eb!=ebs.end(); ++eb) {
     (*eb)->WriteLock();
-    const SEvTaskState&	es((*eb)->RefEvState());
+    const SEvTaskState& es((*eb)->RefEvState());
     (*eb)->SetProcAvg((Int_t) TMath::Floor(es.GetNAll()*0.1 + 1));
     (*eb)->SetFracFail(0.15);
     (*eb)->WriteUnlock();
@@ -1214,8 +1214,8 @@ void AEVDistAnRep::FakeProc(std::map<std::string, int>& changes)
       changes[(*eb)->GetName()] = delta;
 
       if(s1.GetNToDo() == 0) {
-	mBatchState.IncNOK(1);
-	mBatchState.IncNProc(-1);
+        mBatchState.IncNOK(1);
+        mBatchState.IncNProc(-1);
       }
       { int d = s1.GetNOK()   - s0.GetNOK();   mEventState.IncNOK(d); }
       { int d = s1.GetNFail() - s0.GetNFail(); mEventState.IncNFail(d); }
