@@ -91,10 +91,6 @@ forms:
 
 - `XrdFileCloseReporter` - base-class for implementation of classes that get
   called when a file is closed.
-- `XrdFileCloseReporterGratia` - sends file-access report as a simple text
-  to a given UDP destiantion.
-- `XrdFileCloseReporterAmq` - sends file-access report in JSON format to
-  ActiveMQ server.
 - `XrdFileCloseReporterTree` - writes file-access report as an entry into a
   ROOT TTree for later analysis.
 - `XrdEhs` - a simple embedded HTTP server. It serves a table of currently
@@ -226,53 +222,6 @@ Log rotation can be done via `logrotate` and example configurations is in
 `demos/XrdMon/logrotate.d/`.
 
 ### Additional / helper macros that can be run with application macros
-
-#### `xrd_file_close_reporter.C`
-
-When a file-close event is registered a a file access report is sent as a
-text-like UDP packet to specified address. This packet can be consumed by an
-independent script, e.g., we use a Gratia probe written in python to
-register the record in OSG Gratia DB. These are the available configuration
-parameters:
-
-- Set host and port to which UDP file-access report should be sent:
-
-  ```
-  c_frep_gratia->SetUdpHost("localhost");
-  c_frep_gratia->SetUdpPort(4242);
-  ```
-
-Several instances of the file-close-reporter can run in parallel.
-
-#### `xrd_file_close_reporter_amq.C`
-
-When a file-close event is registered a a file access report is sent in JSON
-format to a specified ActiveMQ server. The following parameters can be
-configured:
-
-- Set addresshost and port where ActiveMQ server is running:
-
-  ```
-  c_frep_amq->SetAmqHost("gridmsg007.cern.ch");
-  c_frep_amq->SetAmqPort(6163);
-  ```
-
-- Set username and password to be used:
-
-  ```
-  c_frep_amq->SetAmqUser("xrdpop");
-  c_frep_amq->SetAmqPswd("xyzz");
-  ```
-
-- Set topic where the message is to be
-  sent: `c_frep_amq->SetAmqTopic("xrdpop.uscms_test_popularity");`
-- Number of messages to keep in memory while connection to AMQ is down.
-  After that older messages get
-  dropped. `c_frep_amq->SetAmqMaxMsgQueueLen(10000);`
-- Wait time after connection failure. On each new attempt the wait time will
-  be doubled. `c_frep_amq->SetAmqReconnectWaitSec(1);`
-- Maximum time to wait between two connection
-  attempts. `c_frep_amq->SetAmqReconnectWaitSecMax(300);`
 
 #### `xrd_http_serve_open_files.C`
 
