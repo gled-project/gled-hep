@@ -1,0 +1,3 @@
+# Render rules of AliEnViz for the GL backend.
+
+AEVDistAnRep.ProcVizes = draw-elements

@@ -1,0 +1,5 @@
+# Render rules of Alice for the GL backend.
+
+MCTrackRnrStyle.self = mod
+PRSBase.self         = mod
+PRSBase.Texture      = wrap-self

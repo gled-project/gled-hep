@@ -41,7 +41,7 @@ protected:
 
   ZLink<AList>             mSites;      //  X{GS} L{}
   ZLink<AList>             mEvBatches;  //  X{GS} L{}
-  ZLink<AList>             mProcVizes;  //  X{GS} L{} RnrBits{0,0,0,0, 0,0,0,5}
+  ZLink<AList>             mProcVizes;  //  X{GS} L{}
 
   TString	   mJobId;      // X{GS} 7 Textor(-width=>24, -join=>1)
   TString	   mJobName;    // X{GS} 7 Textor(-width=>8)

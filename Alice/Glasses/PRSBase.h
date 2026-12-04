@@ -14,7 +14,6 @@ namespace gled {
 
 class PRSBase : public ZRnrModBase
 {
-  // 7777 RnrCtrl(RnrBits(0,4,0,0))
   MAC_RNR_FRIENDS(PRSBase);
 
  private:
@@ -52,7 +51,7 @@ class PRSBase : public ZRnrModBase
   Float_t                  mMinAng;        // X{GST} Stamp{PointCalcReq}  7 Value(-range=>[1,180 ,1], -join=>1)
   Float_t                  mDelta;         // X{GST} Stamp{PointCalcReq}  7 Value(-range=>[1e-3,100, 1,1000])
   // track textures
-  ZLink<ZImage>            mTexture;      // X{gST} L{} RnrBits{4,0,5,0, 0,0,0,0}
+  ZLink<ZImage>            mTexture;      // X{gST} L{}
   Float_t                  mTexFactor;    // X{GST}  7 Value(-range=>[0,1000, 1,100])
   Float_t                  mTexUCoor;     // X{GST}  7 Value(-range=>[0,1, 1,1000], -join=>1)
   Float_t                  mTexVCoor;     // X{GST}  7 Value(-range=>[0,1, 1,1000])
